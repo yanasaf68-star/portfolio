@@ -1,0 +1,2539 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA YOGA — студия йоги, пилатеса и функциональных тренировок в Москве</title>
+<meta name="description" content="Студия йоги, пилатеса и функциональных тренировок AURA YOGA. Скидка 30% на первое занятие. Три зала в центре Москвы, расписание на день, запись онлайн.">
+<meta name="theme-color" content="#0B0A10">
+</head>
+<body style="margin:0;padding:0;background:#0B0A10;">
+
+<!-- ============================================================
+     БЛОК ДЛЯ ВСТАВКИ В TILDA (T123) — КОПИРОВАТЬ ОТСЮДА ДО КОНЦА
+     ============================================================ -->
+<div id="yoga-root">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ============================================================
+   1. БАЗА И СБРОС (всё строго под #yoga-root)
+   ============================================================ */
+#yoga-root,
+#yoga-root *,
+#yoga-root *::before,
+#yoga-root *::after{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#yoga-root{
+  --yg-bg:        #0B0A10;
+  --yg-card:      #13111C;
+  --yg-card-2:    #17141F;
+  --yg-text:      #FFFFFF;
+  --yg-muted:     #9CA3AF;
+  --yg-dim:       #6B7280;
+  --yg-violet:    #8B5CF6;
+  --yg-purple:    #9333EA;
+  --yg-magenta:   #D946EF;
+  --yg-pink:      #EC4899;
+
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  isolation: isolate;
+
+  background-color: #0B0A10;
+  background-image:
+    radial-gradient(820px 520px at 88% -4%, rgba(147,51,234,.20) 0%, rgba(147,51,234,0) 62%),
+    radial-gradient(700px 480px at 2% 16%, rgba(217,70,239,.10) 0%, rgba(217,70,239,0) 60%),
+    radial-gradient(920px 620px at 50% 104%, rgba(147,51,234,.12) 0%, rgba(147,51,234,0) 66%);
+  background-repeat: no-repeat;
+
+  color: #FFFFFF;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  text-align: left;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#yoga-root a{
+  color: inherit;
+  text-decoration: none;
+  background: none;
+}
+#yoga-root ul,
+#yoga-root ol{ list-style: none; }
+#yoga-root img,
+#yoga-root svg{ display: block; max-width: 100%; }
+#yoga-root button{
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#yoga-root input,
+#yoga-root select{
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#yoga-root ::selection{
+  background: rgba(147,51,234,.45);
+  color: #fff;
+}
+
+/* архитектурная сетка на фоне */
+#yoga-root::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: radial-gradient(circle at 50% 18%, #000 0%, rgba(0,0,0,0) 78%);
+  mask-image: radial-gradient(circle at 50% 18%, #000 0%, rgba(0,0,0,0) 78%);
+}
+
+#yoga-root .yg-layer{
+  position: relative;
+  z-index: 1;
+}
+
+#yoga-root .yg-container{
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* --- типографика --- */
+#yoga-root .yg-h1,
+#yoga-root .yg-h2,
+#yoga-root .yg-h3,
+#yoga-root .yg-logo,
+#yoga-root .yg-eyebrow,
+#yoga-root .yg-btn,
+#yoga-root .yg-chip,
+#yoga-root .yg-program-num,
+#yoga-root .yg-slot-time{
+  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: #FFFFFF;
+  text-shadow: none;
+  -webkit-text-fill-color: #FFFFFF;
+}
+
+#yoga-root .yg-eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #C4B5FD;
+  -webkit-text-fill-color: #C4B5FD;
+}
+#yoga-root .yg-eyebrow::before{
+  content: "";
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, #8B5CF6, #EC4899);
+}
+
+#yoga-root .yg-h1{
+  font-size: clamp(2.1rem, 4.7vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  margin-bottom: 22px;
+}
+#yoga-root .yg-h1 span{ color: #D8B4FE; -webkit-text-fill-color: #D8B4FE; }
+
+#yoga-root .yg-h2{
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  margin-bottom: 14px;
+}
+#yoga-root .yg-h3{
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  margin-bottom: 10px;
+}
+#yoga-root .yg-lead{
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #9CA3AF;
+}
+
+/* --- секции --- */
+#yoga-root .yg-section{
+  position: relative;
+  padding: 104px 0;
+}
+#yoga-root .yg-section-head{
+  max-width: 720px;
+  margin-bottom: 52px;
+}
+#yoga-root .yg-section-head .yg-lead{ max-width: 560px; margin-top: 12px; }
+
+/* ============================================================
+   2. КНОПКИ
+   ============================================================ */
+#yoga-root .yg-btn{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(135deg, #7C3AED 0%, #C026D3 100%);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  text-shadow: none;
+  box-shadow: 0 6px 20px rgba(124,58,237,.28);
+  transition: transform .25s cubic-bezier(.22,.75,.3,1),
+              box-shadow .25s ease,
+              filter .25s ease,
+              border-color .25s ease;
+  cursor: pointer;
+}
+#yoga-root .yg-btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(124,58,237,.40);
+  filter: brightness(1.06);
+  border-color: rgba(255,255,255,.26);
+}
+#yoga-root .yg-btn:active{ transform: translateY(0); }
+
+#yoga-root .yg-btn-ghost{
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(139,92,246,.45);
+  box-shadow: none;
+  color: #FFFFFF;
+}
+#yoga-root .yg-btn-ghost:hover{
+  background: rgba(139,92,246,.12);
+  border-color: rgba(236,72,153,.66);
+  box-shadow: none;
+  filter: none;
+}
+
+#yoga-root .yg-btn-sm{
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 13px;
+}
+#yoga-root .yg-btn-lg{
+  min-height: 58px;
+  padding: 0 34px;
+  font-size: 15px;
+  border-radius: 999px;
+}
+#yoga-root .yg-btn-block{ width: 100%; }
+
+#yoga-root .yg-arrow{
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+#yoga-root .yg-btn[disabled],
+#yoga-root .yg-btn.is-disabled{
+  opacity: .4;
+  cursor: not-allowed;
+  filter: saturate(.55);
+  box-shadow: none;
+  transform: none;
+}
+#yoga-root .yg-btn[disabled]:hover{
+  transform: none;
+  box-shadow: none;
+  filter: saturate(.55);
+}
+
+#yoga-root .yg-link-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #C4B5FD;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  transition: color .25s ease, gap .25s ease;
+}
+#yoga-root .yg-link-btn:hover{
+  color: #FFFFFF;
+  gap: 12px;
+}
+
+/* ============================================================
+   3. КАРТОЧКИ С ГРАДИЕНТНОЙ ОБВОДКОЙ 1px
+   ============================================================ */
+#yoga-root .yg-card{
+  position: relative;
+  display: block;
+  background: #13111C;
+  border-radius: 14px;
+  transition: transform .3s cubic-bezier(.22,.75,.3,1);
+}
+#yoga-root .yg-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .5;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+#yoga-root .yg-card:hover::before{ opacity: 1; }
+#yoga-root .yg-card > *{ position: relative; z-index: 1; }
+
+/* ============================================================
+   4. ШАПКА
+   ============================================================ */
+#yoga-root .yg-header{
+  position: relative;
+  z-index: 40;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+#yoga-root .yg-header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+#yoga-root .yg-logo{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: #FFFFFF;
+  white-space: nowrap;
+  transition: color .25s ease;
+}
+#yoga-root .yg-logo em{
+  font-style: normal;
+  color: #D946EF;
+  -webkit-text-fill-color: #D946EF;
+}
+#yoga-root .yg-logo:hover{ color: #E9D5FF; }
+
+#yoga-root .yg-nav{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+#yoga-root .yg-nav a{
+  padding: 8px 11px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #9CA3AF;
+  white-space: nowrap;
+  transition: color .25s ease, background .25s ease;
+}
+#yoga-root .yg-nav a:hover{
+  color: #FFFFFF;
+  background: rgba(255,255,255,.045);
+}
+#yoga-root .yg-nav-sep{
+  color: rgba(255,255,255,.18);
+  font-size: 13px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#yoga-root .yg-header-actions{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#yoga-root .yg-burger{
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(139,92,246,.42);
+  background: rgba(255,255,255,.03);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+#yoga-root .yg-burger span{
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: #FFFFFF;
+  transition: transform .3s cubic-bezier(.22,.75,.3,1);
+}
+#yoga-root .yg-burger.is-open span:nth-child(1){ transform: translateY(3.25px) rotate(45deg); }
+#yoga-root .yg-burger.is-open span:nth-child(2){ transform: translateY(-3.25px) rotate(-45deg); }
+
+#yoga-root .yg-mobile-nav{
+  display: none;
+  position: absolute;
+  left: 0; right: 0;
+  top: 100%;
+  z-index: 45;
+  padding: 10px 20px 18px;
+  background: #0F0D16;
+  border-bottom: 1px solid rgba(139,92,246,.22);
+}
+#yoga-root .yg-mobile-nav.is-open{ display: block; }
+#yoga-root .yg-mobile-nav a{
+  display: block;
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #D1D5DB;
+  transition: background .25s ease, color .25s ease;
+}
+#yoga-root .yg-mobile-nav a:hover{
+  background: rgba(139,92,246,.12);
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   5. ПЕРВЫЙ ЭКРАН
+   ============================================================ */
+#yoga-root .yg-hero{
+  position: relative;
+  padding: 78px 0 92px;
+}
+#yoga-root .yg-hero-grid{
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 56px;
+  align-items: center;
+}
+#yoga-root .yg-hero-sub{
+  max-width: 520px;
+  font-size: clamp(15px, 1.35vw, 17px);
+  line-height: 1.66;
+  color: #9CA3AF;
+  margin-bottom: 34px;
+}
+#yoga-root .yg-hero-actions{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 42px;
+}
+#yoga-root .yg-hero-facts{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 20px;
+  max-width: 560px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+#yoga-root .yg-fact-num{
+  display: block;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -.01em;
+  margin-bottom: 4px;
+}
+#yoga-root .yg-fact-label{
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #6B7280;
+}
+
+/* --- визуал --- */
+#yoga-root .yg-hero-visual{
+  position: relative;
+  display: block;
+}
+#yoga-root .yg-visual{
+  position: relative;
+  border-radius: 20px;
+  padding: 22px;
+  background: linear-gradient(160deg, #15111F 0%, #0C0A12 100%);
+  overflow: hidden;
+}
+#yoga-root .yg-visual::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .85;
+  pointer-events: none;
+}
+#yoga-root .yg-visual::after{
+  content: "";
+  position: absolute;
+  right: -16%;
+  top: -20%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(147,51,234,.32) 0%, rgba(147,51,234,0) 68%);
+  pointer-events: none;
+}
+#yoga-root .yg-hero-svg{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+}
+#yoga-root .yg-visual-badge{
+  position: absolute;
+  left: 26px;
+  bottom: 26px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(236,72,153,.45);
+  background: rgba(11,10,16,.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+#yoga-root .yg-visual-badge b{
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -.02em;
+}
+#yoga-root .yg-visual-badge span{
+  font-size: 12px;
+  line-height: 1.3;
+  color: #C4B5FD;
+}
+
+/* ============================================================
+   6. ПРОГРАММЫ
+   ============================================================ */
+#yoga-root .yg-programs{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 22px;
+}
+#yoga-root .yg-program{
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 24px;
+  min-height: 500px;
+}
+#yoga-root .yg-program:hover{ transform: translateY(-5px); }
+
+#yoga-root .yg-program-art{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.06);
+  background:
+    radial-gradient(90% 90% at 50% 0%, rgba(147,51,234,.16), rgba(147,51,234,0) 70%),
+    #0E0C15;
+  overflow: hidden;
+}
+#yoga-root .yg-program-art svg{ width: 100%; height: auto; }
+
+#yoga-root .yg-program-num{
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #8B5CF6;
+  margin-bottom: 10px;
+  transition: color .3s ease;
+}
+#yoga-root .yg-program:hover .yg-program-num{ color: #EC4899; }
+#yoga-root .yg-program p{
+  font-size: 14.4px;
+  line-height: 1.66;
+  color: #9CA3AF;
+  margin-bottom: 18px;
+}
+#yoga-root .yg-program-list{
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+#yoga-root .yg-program-list li{
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.2px;
+  line-height: 1.5;
+  color: #7E8798;
+}
+#yoga-root .yg-program-list li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(135deg, #8B5CF6, #EC4899);
+}
+#yoga-root .yg-program .yg-btn{ margin-top: auto; }
+
+/* ============================================================
+   7. СТУДИЯ + ПРЕИМУЩЕСТВА + ЗАЛЫ
+   ============================================================ */
+#yoga-root .yg-studio-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+#yoga-root .yg-studio-grid .yg-lead{ max-width: 460px; margin-bottom: 36px; }
+
+#yoga-root .yg-advantages{ display: grid; gap: 24px; }
+#yoga-root .yg-adv{
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+#yoga-root .yg-adv-icon{
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid rgba(139,92,246,.45);
+  background: rgba(139,92,246,.08);
+  display: grid;
+  place-items: center;
+  color: #C4B5FD;
+}
+#yoga-root .yg-adv-icon svg{
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#yoga-root .yg-adv-title{
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: #FFFFFF;
+  margin-bottom: 5px;
+}
+#yoga-root .yg-adv-text{
+  font-size: 14px;
+  line-height: 1.62;
+  color: #9CA3AF;
+}
+
+#yoga-root .yg-arch-card{
+  padding: 22px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+#yoga-root .yg-arch-card svg{ width: 100%; height: auto; }
+
+/* --- залы --- */
+#yoga-root .yg-halls-head{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 84px 0 28px;
+}
+#yoga-root .yg-halls-head h3{
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #FFFFFF;
+}
+#yoga-root .yg-halls-head span{
+  font-size: 13.5px;
+  color: #6B7280;
+}
+
+#yoga-root .yg-halls{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 22px;
+}
+#yoga-root .yg-hall{
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#yoga-root .yg-hall:hover{ transform: translateY(-5px); }
+#yoga-root .yg-hall-preview{
+  padding: 18px 18px 8px;
+  background:
+    radial-gradient(90% 90% at 50% 0%, rgba(147,51,234,.14), rgba(147,51,234,0) 70%),
+    #0E0C15;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+#yoga-root .yg-hall-preview svg{ width: 100%; height: auto; }
+#yoga-root .yg-hall-body{
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 22px 24px 24px;
+}
+#yoga-root .yg-hall-body p{
+  font-size: 14px;
+  line-height: 1.62;
+  color: #9CA3AF;
+  margin-bottom: 20px;
+}
+#yoga-root .yg-hall-body .yg-link-btn{ margin-top: auto; }
+
+/* ============================================================
+   8. РАСПИСАНИЕ
+   ============================================================ */
+#yoga-root .yg-filter{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+#yoga-root .yg-chip{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #9CA3AF;
+  transition: color .25s ease, border-color .25s ease, background .25s ease;
+}
+#yoga-root .yg-chip:hover{
+  color: #FFFFFF;
+  border-color: rgba(139,92,246,.5);
+}
+#yoga-root .yg-chip.is-active{
+  background: linear-gradient(135deg, #7C3AED 0%, #C026D3 100%);
+  border-color: transparent;
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(124,58,237,.30);
+}
+
+#yoga-root .yg-schedule-list{ display: block; }
+#yoga-root .yg-slot{
+  display: grid;
+  grid-template-columns: 78px 1.55fr 1fr .85fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 6px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  transition: background .25s ease;
+}
+#yoga-root .yg-slot:last-child{ border-bottom: 1px solid rgba(255,255,255,.08); }
+#yoga-root .yg-slot:hover{ background: rgba(139,92,246,.05); }
+#yoga-root .yg-slot.is-hidden{ display: none; }
+
+#yoga-root .yg-slot-time{
+  font-size: 15px;
+  font-weight: 700;
+  color: #C4B5FD;
+  letter-spacing: -.01em;
+  -webkit-text-fill-color: #C4B5FD;
+}
+#yoga-root .yg-slot-title{
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+}
+#yoga-root .yg-slot-sub{
+  font-size: 12.8px;
+  color: #6B7280;
+}
+#yoga-root .yg-slot-hall{
+  font-size: 14px;
+  color: #9CA3AF;
+}
+#yoga-root .yg-slot-spots{
+  justify-self: start;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(139,92,246,.35);
+  background: rgba(139,92,246,.08);
+  font-size: 12.2px;
+  font-weight: 500;
+  color: #C4B5FD;
+  white-space: nowrap;
+}
+#yoga-root .yg-slot-spots.is-full{
+  border-color: rgba(255,255,255,.1);
+  background: rgba(255,255,255,.03);
+  color: #6B7280;
+}
+#yoga-root .yg-schedule-note{
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6B7280;
+}
+#yoga-root .yg-schedule-count{ color: #C4B5FD; }
+
+/* ============================================================
+   9. ОТЗЫВЫ
+   ============================================================ */
+#yoga-root .yg-reviews{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 22px;
+}
+#yoga-root .yg-review{
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 26px;
+}
+#yoga-root .yg-stars{
+  color: #E879F9;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+#yoga-root .yg-review-text{
+  font-size: 14.4px;
+  line-height: 1.7;
+  color: #9CA3AF;
+  margin-bottom: 24px;
+}
+#yoga-root .yg-review-foot{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+#yoga-root .yg-avatar{
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #7C3AED 0%, #C026D3 100%);
+}
+#yoga-root .yg-review-name{
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+#yoga-root .yg-review-role{
+  font-size: 12px;
+  color: #6B7280;
+}
+
+/* ============================================================
+   10. ФОРМА ЗАПИСИ
+   ============================================================ */
+#yoga-root .yg-contact-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+#yoga-root .yg-contact-aside .yg-lead{
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+#yoga-root .yg-contact-list{ display: grid; gap: 18px; }
+#yoga-root .yg-contact-item{
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+#yoga-root .yg-contact-item:last-child{ border-bottom: none; padding-bottom: 0; }
+#yoga-root .yg-contact-label{
+  display: block;
+  margin-bottom: 5px;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #6B7280;
+}
+#yoga-root .yg-contact-value{
+  font-size: 15px;
+  line-height: 1.55;
+  color: #FFFFFF;
+}
+#yoga-root .yg-contact-value a{
+  color: #C4B5FD;
+  border-bottom: 1px solid rgba(196,181,253,.4);
+  transition: color .22s ease, border-color .22s ease;
+}
+#yoga-root .yg-contact-value a:hover{ color: #FFFFFF; border-color: #FFFFFF; }
+
+#yoga-root .yg-form-card{
+  padding: 34px 30px 30px;
+  border-radius: 14px;
+}
+#yoga-root .yg-field{ margin-bottom: 18px; }
+#yoga-root .yg-field label{
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #6B7280;
+}
+#yoga-root .yg-field input,
+#yoga-root .yg-field select{
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.03);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+#yoga-root .yg-field input::placeholder{ color: #4B5563; }
+#yoga-root .yg-field input:focus,
+#yoga-root .yg-field select:focus{
+  border-color: rgba(139,92,246,.7);
+  background: rgba(139,92,246,.06);
+  box-shadow: 0 0 0 3px rgba(139,92,246,.14);
+}
+#yoga-root .yg-field input.is-invalid{
+  border-color: rgba(248,113,113,.72);
+  box-shadow: 0 0 0 3px rgba(248,113,113,.10);
+}
+#yoga-root .yg-select-wrap{ position: relative; }
+#yoga-root .yg-select-wrap::after{
+  content: "▾";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #9CA3AF;
+  pointer-events: none;
+}
+#yoga-root .yg-field select{ padding-right: 40px; cursor: pointer; }
+#yoga-root .yg-field select option{
+  background: #13111C;
+  color: #FFFFFF;
+}
+
+#yoga-root .yg-consent{
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0 22px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#yoga-root .yg-consent input[type="checkbox"]{
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#yoga-root .yg-consent-box{
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 5px;
+  border: 1px solid rgba(139,92,246,.55);
+  background: rgba(255,255,255,.03);
+  transition: background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+#yoga-root .yg-consent-box::after{
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #FFFFFF;
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg) scale(0);
+  transition: transform .2s cubic-bezier(.22,.75,.3,1);
+}
+#yoga-root .yg-consent input[type="checkbox"]:checked + .yg-consent-box{
+  background: linear-gradient(135deg, #7C3AED, #C026D3);
+  border-color: transparent;
+}
+#yoga-root .yg-consent input[type="checkbox"]:checked + .yg-consent-box::after{
+  transform: rotate(40deg) scale(1);
+}
+#yoga-root .yg-consent input[type="checkbox"]:focus-visible + .yg-consent-box{
+  box-shadow: 0 0 0 3px rgba(139,92,246,.28);
+}
+#yoga-root .yg-consent.is-invalid .yg-consent-box{
+  border-color: rgba(248,113,113,.8);
+  box-shadow: 0 0 0 3px rgba(248,113,113,.1);
+}
+#yoga-root .yg-consent-text{
+  font-size: 13.2px;
+  line-height: 1.6;
+  color: #9CA3AF;
+}
+#yoga-root .yg-consent-text button{
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+  color: #C4B5FD;
+  border-bottom: 1px solid rgba(196,181,253,.45);
+  cursor: pointer;
+  transition: color .22s ease, border-color .22s ease;
+}
+#yoga-root .yg-consent-text button:hover{
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+#yoga-root .yg-form-note{
+  margin-top: 14px;
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: #6B7280;
+  text-align: center;
+}
+#yoga-root .yg-form-success{
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(139,92,246,.4);
+  background: rgba(139,92,246,.10);
+  font-size: 13.6px;
+  line-height: 1.55;
+  color: #DDD6FE;
+}
+#yoga-root .yg-form-success.is-visible{ display: block; }
+
+/* ============================================================
+   11. ПОДВАЛ
+   ============================================================ */
+#yoga-root .yg-footer{
+  position: relative;
+  padding: 64px 0 40px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+#yoga-root .yg-footer-top{
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+#yoga-root .yg-footer-brand p{
+  margin-top: 16px;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: #9CA3AF;
+  max-width: 400px;
+}
+#yoga-root .yg-requisites{
+  font-size: 13.6px;
+  line-height: 1.85;
+  color: #9CA3AF;
+}
+#yoga-root .yg-requisites b{ color: #FFFFFF; font-weight: 500; }
+#yoga-root .yg-requisites a{
+  color: #C4B5FD;
+  border-bottom: 1px solid rgba(196,181,253,.4);
+  transition: color .22s ease, border-color .22s ease;
+}
+#yoga-root .yg-requisites a:hover{ color: #FFFFFF; border-color: #FFFFFF; }
+#yoga-root .yg-req-line{ display: block; }
+#yoga-root .yg-req-muted{
+  display: block;
+  margin-top: 10px;
+  font-size: 12.4px;
+  line-height: 1.65;
+  color: #6B7280;
+}
+
+#yoga-root .yg-footer-bottom{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 26px;
+  font-size: 12.6px;
+  color: #6B7280;
+}
+#yoga-root .yg-footer-bottom a{
+  color: #9CA3AF;
+  border-bottom: 1px solid rgba(156,163,175,.35);
+  transition: color .22s ease, border-color .22s ease;
+}
+#yoga-root .yg-footer-bottom a:hover{
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+#yoga-root .yg-cookie-note{
+  width: 100%;
+  font-size: 12.2px;
+  line-height: 1.6;
+  color: #595F6B;
+}
+
+/* ============================================================
+   12. МОДАЛЬНОЕ ОКНО
+   ============================================================ */
+#yoga-root .yg-modal{
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+#yoga-root .yg-modal.is-open{
+  opacity: 1;
+  visibility: visible;
+}
+#yoga-root .yg-modal-backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(5,4,9,.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#yoga-root .yg-modal-dialog{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  max-height: 86vh;
+  border-radius: 14px;
+  border: 1px solid rgba(139,92,246,.32);
+  background: #13111C;
+  box-shadow: 0 40px 90px rgba(0,0,0,.7);
+  overflow: hidden;
+  transform: translateY(16px);
+  transition: transform .36s cubic-bezier(.22,.75,.3,1);
+}
+#yoga-root .yg-modal.is-open .yg-modal-dialog{ transform: none; }
+
+#yoga-root .yg-modal-close{
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.04);
+  color: #D1D5DB;
+  font-size: 19px;
+  line-height: 1;
+  transition: background .22s ease, color .22s ease, border-color .22s ease;
+}
+#yoga-root .yg-modal-close:hover{
+  background: rgba(139,92,246,.2);
+  border-color: rgba(139,92,246,.55);
+  color: #FFFFFF;
+}
+#yoga-root .yg-modal-head{
+  padding: 28px 32px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+#yoga-root .yg-modal-head h3{
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #FFFFFF;
+  padding-right: 44px;
+}
+#yoga-root .yg-modal-head p{
+  margin-top: 8px;
+  font-size: 12.4px;
+  color: #6B7280;
+}
+#yoga-root .yg-modal-body{
+  padding: 24px 32px 30px;
+  overflow-y: auto;
+  font-size: 13.8px;
+  line-height: 1.72;
+  color: #9CA3AF;
+  -webkit-overflow-scrolling: touch;
+}
+#yoga-root .yg-modal-body::-webkit-scrollbar{ width: 8px; }
+#yoga-root .yg-modal-body::-webkit-scrollbar-thumb{
+  background: rgba(139,92,246,.3);
+  border-radius: 4px;
+}
+#yoga-root .yg-modal-body h4{
+  margin: 22px 0 9px;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: #FFFFFF;
+}
+#yoga-root .yg-modal-body h4:first-child{ margin-top: 0; }
+#yoga-root .yg-modal-body p{ margin-bottom: 11px; }
+#yoga-root .yg-modal-body ul{ margin: 0 0 13px; }
+#yoga-root .yg-modal-body li{
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 7px;
+}
+#yoga-root .yg-modal-body li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(135deg, #8B5CF6, #EC4899);
+}
+#yoga-root .yg-modal-body .yg-small{
+  font-size: 12.2px;
+  color: #6B7280;
+}
+#yoga-root .yg-modal-body a{
+  color: #C4B5FD;
+  border-bottom: 1px solid rgba(196,181,253,.4);
+}
+
+/* ============================================================
+   13. АДАПТИВНОСТЬ
+   ============================================================ */
+@media (max-width: 1080px){
+  #yoga-root .yg-hero-grid{
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+  #yoga-root .yg-hero-visual{
+    max-width: 560px;
+    width: 100%;
+  }
+  #yoga-root .yg-programs{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #yoga-root .yg-program{ min-height: 0; }
+  #yoga-root .yg-studio-grid{ grid-template-columns: 1fr; gap: 44px; }
+  #yoga-root .yg-arch-card{ max-width: 560px; }
+  #yoga-root .yg-halls{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #yoga-root .yg-reviews{ grid-template-columns: 1fr; }
+  #yoga-root .yg-contact-grid{ grid-template-columns: 1fr; gap: 44px; }
+  #yoga-root .yg-footer-top{ grid-template-columns: 1fr; gap: 34px; }
+
+  #yoga-root .yg-slot{
+    grid-template-columns: 66px 1.4fr 1fr auto;
+  }
+  #yoga-root .yg-slot-hall{ display: none; }
+}
+
+@media (max-width: 900px){
+  #yoga-root .yg-container{ padding: 0 20px; }
+  #yoga-root .yg-section{ padding: 76px 0; }
+  #yoga-root .yg-section-head{ margin-bottom: 40px; }
+  #yoga-root .yg-hero{ padding: 56px 0 70px; }
+
+  #yoga-root .yg-nav{ display: none; }
+  #yoga-root .yg-burger{ display: inline-flex; }
+  #yoga-root .yg-header-actions .yg-btn{ min-height: 42px; padding: 0 16px; font-size: 13px; }
+  #yoga-root .yg-mobile-nav{ padding: 10px 20px 18px; }
+}
+
+@media (max-width: 640px){
+  #yoga-root .yg-container{ padding: 0 16px; }
+  #yoga-root .yg-section{ padding: 64px 0; }
+  #yoga-root .yg-hero{ padding: 44px 0 60px; }
+  #yoga-root .yg-hero-sub{ margin-bottom: 26px; font-size: 15px; }
+  #yoga-root .yg-hero-actions{ margin-bottom: 34px; }
+  #yoga-root .yg-hero-actions .yg-btn{ width: 100%; }
+  #yoga-root .yg-hero-facts{ gap: 16px; padding-top: 22px; }
+  #yoga-root .yg-fact-num{ font-size: 14px; }
+  #yoga-root .yg-fact-label{ font-size: 11.5px; }
+
+  #yoga-root .yg-programs{ grid-template-columns: 1fr; gap: 16px; }
+  #yoga-root .yg-program{ padding: 18px 18px 22px; }
+  #yoga-root .yg-halls{ grid-template-columns: 1fr; gap: 16px; }
+  #yoga-root .yg-halls-head{ margin: 56px 0 22px; }
+
+  #yoga-root .yg-slot{
+    grid-template-columns: 56px 1fr;
+    row-gap: 12px;
+    align-items: start;
+    padding: 18px 4px;
+  }
+  #yoga-root .yg-slot-spots{ grid-column: 2; }
+  #yoga-root .yg-slot .yg-btn{ grid-column: 2; justify-self: start; }
+
+  #yoga-root .yg-form-card{ padding: 26px 20px 24px; }
+  #yoga-root .yg-modal-head{ padding: 22px 20px 14px; }
+  #yoga-root .yg-modal-head h3{ font-size: 1.08rem; }
+  #yoga-root .yg-modal-body{ padding: 18px 20px 24px; font-size: 13.4px; }
+
+  #yoga-root .yg-footer{ padding: 48px 0 32px; }
+  #yoga-root .yg-footer-bottom{ flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #yoga-root *{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+
+<div class="yg-layer">
+
+  <!-- ============================================================
+       ШАПКА
+       ============================================================ -->
+  <header class="yg-header">
+    <div class="yg-container yg-header-inner">
+      <a href="#yg-top" class="yg-logo">AURA <em>·</em> YOGA</a>
+
+      <nav class="yg-nav" aria-label="Основная навигация">
+        <a href="#yg-programs">Программы</a>
+        <span class="yg-nav-sep" aria-hidden="true">·</span>
+        <a href="#yg-halls">Залы</a>
+        <span class="yg-nav-sep" aria-hidden="true">·</span>
+        <a href="#yg-schedule">Расписание</a>
+        <span class="yg-nav-sep" aria-hidden="true">·</span>
+        <a href="#yg-reviews">Отзывы</a>
+        <span class="yg-nav-sep" aria-hidden="true">·</span>
+        <a href="#yg-contacts">Контакты</a>
+      </nav>
+
+      <div class="yg-header-actions">
+        <a href="#yg-contacts" class="yg-btn yg-btn-sm">Записаться</a>
+        <button class="yg-burger" id="ygBurger" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="yg-mobile-nav" id="ygMobileNav" aria-label="Мобильная навигация">
+      <a href="#yg-programs">Программы</a>
+      <a href="#yg-halls">Залы</a>
+      <a href="#yg-schedule">Расписание</a>
+      <a href="#yg-reviews">Отзывы</a>
+      <a href="#yg-contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       ПЕРВЫЙ ЭКРАН
+       ============================================================ -->
+  <section class="yg-hero" id="yg-top">
+    <div class="yg-container yg-hero-grid">
+
+      <div class="yg-hero-copy">
+        <span class="yg-eyebrow">Студия йоги, пилатеса и функциональных тренировок · Москва</span>
+
+        <h1 class="yg-h1">
+          Гармония тела<br>
+          <span>начинается здесь</span>
+        </h1>
+
+        <p class="yg-hero-sub">
+          Скидка 30% на первое занятие по йоге, пилатесу на реформерах
+          или функциональной растяжке
+        </p>
+
+        <div class="yg-hero-actions">
+          <a href="#yg-contacts" class="yg-btn yg-btn-lg">Записаться со скидкой <span class="yg-arrow">→</span></a>
+          <a href="#yg-programs" class="yg-btn yg-btn-ghost yg-btn-lg">Программы</a>
+        </div>
+
+        <ul class="yg-hero-facts">
+          <li>
+            <span class="yg-fact-num">3 зала</span>
+            <span class="yg-fact-label">йога, пилатес, аэробика</span>
+          </li>
+          <li>
+            <span class="yg-fact-num">12+ направлений</span>
+            <span class="yg-fact-label">для любого уровня</span>
+          </li>
+          <li>
+            <span class="yg-fact-num">1000+ клиентов</span>
+            <span class="yg-fact-label">довольны результатом</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="yg-hero-visual">
+        <div class="yg-visual">
+          <svg class="yg-hero-svg" viewBox="0 0 560 520" role="img" aria-label="Неоновая геометрия: арочные световые линии">
+            <defs>
+              <linearGradient id="ygA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#EC4899"/>
+              </linearGradient>
+              <linearGradient id="ygB" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9333EA"/>
+                <stop offset="100%" stop-color="#D946EF"/>
+              </linearGradient>
+              <radialGradient id="ygGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#9333EA" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#9333EA" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="ygBlur" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+
+            <!-- фоновое свечение -->
+            <circle cx="280" cy="270" r="230" fill="url(#ygGlow)"/>
+
+            <!-- орбита -->
+            <ellipse cx="280" cy="268" rx="236" ry="64" fill="none" stroke="url(#ygB)" stroke-width="1" opacity="0.28" transform="rotate(-18 280 268)"/>
+
+            <!-- мягкое свечение арок -->
+            <g fill="none" stroke="url(#ygA)" stroke-linecap="round" filter="url(#ygBlur)" opacity="0.55">
+              <path d="M130 452 V202 A150 150 0 0 1 430 202 V452" stroke-width="7"/>
+              <path d="M162 452 V230 A118 118 0 0 1 398 230 V452" stroke-width="6"/>
+              <path d="M194 452 V258 A86 86 0 0 1 366 258 V452" stroke-width="5"/>
+              <path d="M226 452 V286 A54 54 0 0 1 334 286 V452" stroke-width="4"/>
+            </g>
+
+            <!-- чёткие арки -->
+            <g fill="none" stroke="url(#ygA)" stroke-linecap="round">
+              <path d="M130 452 V202 A150 150 0 0 1 430 202 V452" stroke-width="1.8" opacity="0.95"/>
+              <path d="M162 452 V230 A118 118 0 0 1 398 230 V452" stroke-width="1.6" opacity="0.75"/>
+              <path d="M194 452 V258 A86 86 0 0 1 366 258 V452" stroke-width="1.4" opacity="0.55"/>
+              <path d="M226 452 V286 A54 54 0 0 1 334 286 V452" stroke-width="1.3" opacity="0.4"/>
+            </g>
+
+            <!-- луна -->
+            <circle cx="280" cy="150" r="20" fill="none" stroke="url(#ygB)" stroke-width="1.5" opacity="0.9"/>
+            <circle cx="280" cy="150" r="3" fill="#E879F9"/>
+
+            <!-- линии пола -->
+            <line x1="60" y1="452" x2="500" y2="452" stroke="url(#ygA)" stroke-width="1.5" opacity="0.7"/>
+            <line x1="120" y1="466" x2="440" y2="466" stroke="url(#ygB)" stroke-width="1" opacity="0.35"/>
+            <line x1="180" y1="478" x2="380" y2="478" stroke="url(#ygB)" stroke-width="1" opacity="0.2"/>
+
+            <!-- точки -->
+            <circle cx="130" cy="452" r="3" fill="#E879F9"/>
+            <circle cx="430" cy="452" r="3" fill="#E879F9"/>
+            <circle cx="86" cy="96" r="2.4" fill="#C4B5FD" opacity="0.85"/>
+            <circle cx="474" cy="120" r="2.4" fill="#C4B5FD" opacity="0.65"/>
+            <circle cx="70" cy="300" r="2.2" fill="#C4B5FD" opacity="0.55"/>
+            <circle cx="500" cy="320" r="2.2" fill="#C4B5FD" opacity="0.5"/>
+            <circle cx="280" cy="40" r="2" fill="#C4B5FD" opacity="0.5"/>
+          </svg>
+
+          <div class="yg-visual-badge">
+            <b>−30%</b>
+            <span>на первое занятие</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ПРОГРАММЫ
+       ============================================================ -->
+  <section class="yg-section" id="yg-programs">
+    <div class="yg-container">
+
+      <div class="yg-section-head">
+        <span class="yg-eyebrow">Программы</span>
+        <h2 class="yg-h2">Выберите свою программу</h2>
+        <p class="yg-lead">Три направления, с которых начинают почти все. Первое занятие — со скидкой 30%, дальше — по абонементу.</p>
+      </div>
+
+      <div class="yg-programs">
+
+        <article class="yg-card yg-program">
+          <div class="yg-program-art">
+            <svg viewBox="0 0 320 140" aria-hidden="true">
+              <defs>
+                <linearGradient id="ygP1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <line x1="56" y1="112" x2="264" y2="112" stroke="url(#ygP1)" stroke-width="1.4" opacity="0.6"/>
+              <path d="M104 112 A56 56 0 0 1 216 112" fill="none" stroke="url(#ygP1)" stroke-width="1.6"/>
+              <path d="M122 112 A38 38 0 0 1 198 112" fill="none" stroke="url(#ygP1)" stroke-width="1.2" opacity="0.6"/>
+              <circle cx="160" cy="70" r="12" fill="none" stroke="#EC4899" stroke-width="1.4"/>
+              <circle cx="160" cy="70" r="3" fill="#E879F9"/>
+              <circle cx="86" cy="46" r="2.2" fill="#C4B5FD" opacity="0.8"/>
+              <circle cx="238" cy="52" r="2.2" fill="#C4B5FD" opacity="0.7"/>
+            </svg>
+          </div>
+
+          <span class="yg-program-num">01</span>
+          <h3 class="yg-h3">Хатха-йога</h3>
+          <p>Мягкая работа с телом и дыханием: выравнивание, гибкость и спокойствие ума. Подходит для любого уровня, включая новичков.</p>
+          <ul class="yg-program-list">
+            <li>60 минут · любой уровень</li>
+            <li>коврики, блоки, болстеры</li>
+            <li>утро и вечер в расписании</li>
+          </ul>
+          <button class="yg-btn yg-btn-block" type="button" data-program="Хатха-йога">Записаться</button>
+        </article>
+
+        <article class="yg-card yg-program">
+          <div class="yg-program-art">
+            <svg viewBox="0 0 320 140" aria-hidden="true">
+              <defs>
+                <linearGradient id="ygP2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <line x1="56" y1="112" x2="264" y2="112" stroke="url(#ygP2)" stroke-width="1.4" opacity="0.6"/>
+              <rect x="76" y="86" width="168" height="10" rx="4" fill="none" stroke="url(#ygP2)" stroke-width="1.5"/>
+              <rect x="120" y="66" width="80" height="18" rx="4" fill="rgba(139,92,246,.14)" stroke="url(#ygP2)" stroke-width="1.3"/>
+              <line x1="92" y1="96" x2="92" y2="112" stroke="url(#ygP2)" stroke-width="1.2"/>
+              <line x1="228" y1="96" x2="228" y2="112" stroke="url(#ygP2)" stroke-width="1.2"/>
+              <line x1="108" y1="78" x2="108" y2="86" stroke="url(#ygP2)" stroke-width="1" opacity="0.7"/>
+              <line x1="212" y1="78" x2="212" y2="86" stroke="url(#ygP2)" stroke-width="1" opacity="0.7"/>
+              <circle cx="238" cy="72" r="2.4" fill="#E879F9"/>
+            </svg>
+          </div>
+
+          <span class="yg-program-num">02</span>
+          <h3 class="yg-h3">Пилатес</h3>
+          <p>Укрепление глубоких мышц корпуса на реформерах и матах. Осанка, тонус и контроль движения без ударной нагрузки.</p>
+          <ul class="yg-program-list">
+            <li>50 минут · реформеры</li>
+            <li>мини-группы до 6 человек</li>
+            <li>индивидуальные занятия</li>
+          </ul>
+          <button class="yg-btn yg-btn-block" type="button" data-program="Пилатес">Записаться</button>
+        </article>
+
+        <article class="yg-card yg-program">
+          <div class="yg-program-art">
+            <svg viewBox="0 0 320 140" aria-hidden="true">
+              <defs>
+                <linearGradient id="ygP3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <line x1="56" y1="112" x2="264" y2="112" stroke="url(#ygP3)" stroke-width="1.4" opacity="0.6"/>
+              <path d="M120 26 C 100 70 118 96 160 112" fill="none" stroke="url(#ygP3)" stroke-width="1.6"/>
+              <path d="M200 26 C 220 70 202 96 160 112" fill="none" stroke="url(#ygP3)" stroke-width="1.6"/>
+              <line x1="160" y1="26" x2="160" y2="70" stroke="url(#ygP3)" stroke-width="1" opacity="0.35"/>
+              <circle cx="120" cy="22" r="3" fill="#E879F9"/>
+              <circle cx="200" cy="22" r="3" fill="#E879F9"/>
+              <circle cx="160" cy="80" r="2" fill="#C4B5FD" opacity="0.7"/>
+            </svg>
+          </div>
+
+          <span class="yg-program-num">03</span>
+          <h3 class="yg-h3">Аэростретчинг</h3>
+          <p>Растяжка в гамаках под контролем тренера: раскрытие плеч и таза, лёгкость в спине и ощущение невесомости.</p>
+          <ul class="yg-program-list">
+            <li>60 минут · гамаки</li>
+            <li>средний уровень нагрузки</li>
+            <li>группы до 8 человек</li>
+          </ul>
+          <button class="yg-btn yg-btn-block" type="button" data-program="Аэростретчинг">Записаться</button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       СТУДИЯ + ЗАЛЫ
+       ============================================================ -->
+  <section class="yg-section" id="yg-studio">
+    <div class="yg-container">
+
+      <div class="yg-studio-grid">
+
+        <div>
+          <span class="yg-eyebrow">О студии</span>
+          <h2 class="yg-h2">Студия, в которой хочется быть</h2>
+          <p class="yg-lead">Пространство в центре Москвы, где можно выдохнуть, вернуть телу тонус и снова почувствовать себя на своём месте.</p>
+
+          <ul class="yg-advantages">
+
+            <li class="yg-adv">
+              <span class="yg-adv-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>
+              </span>
+              <div>
+                <div class="yg-adv-title">Современное оборудование</div>
+                <div class="yg-adv-text">Реформеры, гамаки, болстеры и блоки — всё в идеальном состоянии и подобрано под каждое направление.</div>
+              </div>
+            </li>
+
+            <li class="yg-adv">
+              <span class="yg-adv-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6 6 10a6 6 0 0 1-12 0c0-4 2-7 6-10z"/><path d="M12 21v-7"/></svg>
+              </span>
+              <div>
+                <div class="yg-adv-title">Атмосфера комфорта</div>
+                <div class="yg-adv-text">Мягкий свет, приглушённая музыка, душевые и зона отдыха с чаем. Здесь легко замедлиться уже с порога.</div>
+              </div>
+            </li>
+
+            <li class="yg-adv">
+              <span class="yg-adv-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8 8 8 0 0 1-4-1l-4 1 1-4a8 8 0 1 1 15-4z"/></svg>
+              </span>
+              <div>
+                <div class="yg-adv-title">Поддержка тренеров</div>
+                <div class="yg-adv-text">Сертифицированные преподаватели с опытом от 5 лет: подбирают нагрузку под ваше тело и отвечают на вопросы.</div>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+        <div class="yg-card yg-arch-card">
+          <svg viewBox="0 0 480 420" role="img" aria-label="Неоновая арка студии">
+            <defs>
+              <linearGradient id="ygC" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#EC4899"/>
+              </linearGradient>
+              <linearGradient id="ygD" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9333EA"/>
+                <stop offset="100%" stop-color="#D946EF"/>
+              </linearGradient>
+              <radialGradient id="ygGlow2" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#9333EA" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#9333EA" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="ygBlur2" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="6"/>
+              </filter>
+            </defs>
+
+            <circle cx="240" cy="230" r="190" fill="url(#ygGlow2)"/>
+
+            <!-- свечение арок -->
+            <g fill="none" stroke="url(#ygC)" stroke-linecap="round" filter="url(#ygBlur2)" opacity="0.5">
+              <path d="M110 380 V170 A130 130 0 0 1 370 170 V380" stroke-width="7"/>
+              <path d="M140 380 V200 A100 100 0 0 1 340 200 V380" stroke-width="6"/>
+              <path d="M170 380 V230 A70 70 0 0 1 310 230 V380" stroke-width="5"/>
+            </g>
+
+            <!-- арки -->
+            <g fill="none" stroke="url(#ygC)" stroke-linecap="round">
+              <path d="M110 380 V170 A130 130 0 0 1 370 170 V380" stroke-width="1.8"/>
+              <path d="M140 380 V200 A100 100 0 0 1 340 200 V380" stroke-width="1.5" opacity="0.75"/>
+              <path d="M170 380 V230 A70 70 0 0 1 310 230 V380" stroke-width="1.3" opacity="0.55"/>
+            </g>
+
+            <!-- подвесные светильники -->
+            <line x1="196" y1="118" x2="196" y2="206" stroke="url(#ygD)" stroke-width="1" opacity="0.55"/>
+            <circle cx="196" cy="212" r="6" fill="none" stroke="#EC4899" stroke-width="1.4"/>
+            <circle cx="196" cy="212" r="16" fill="#EC4899" opacity="0.14"/>
+            <line x1="284" y1="118" x2="284" y2="206" stroke="url(#ygD)" stroke-width="1" opacity="0.55"/>
+            <circle cx="284" cy="212" r="6" fill="none" stroke="#EC4899" stroke-width="1.4"/>
+            <circle cx="284" cy="212" r="16" fill="#EC4899" opacity="0.14"/>
+
+            <!-- пол -->
+            <line x1="60" y1="380" x2="420" y2="380" stroke="url(#ygC)" stroke-width="1.5" opacity="0.7"/>
+            <line x1="110" y1="394" x2="370" y2="394" stroke="url(#ygD)" stroke-width="1" opacity="0.35"/>
+            <line x1="160" y1="406" x2="320" y2="406" stroke="url(#ygD)" stroke-width="1" opacity="0.2"/>
+
+            <circle cx="110" cy="380" r="3" fill="#E879F9"/>
+            <circle cx="370" cy="380" r="3" fill="#E879F9"/>
+            <circle cx="240" cy="86" r="2.2" fill="#C4B5FD" opacity="0.7"/>
+            <circle cx="84" cy="120" r="2.2" fill="#C4B5FD" opacity="0.6"/>
+            <circle cx="400" cy="140" r="2.2" fill="#C4B5FD" opacity="0.5"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- залы -->
+      <div class="yg-halls-head" id="yg-halls">
+        <h3>Три зала — три сценария практики</h3>
+        <span>65 · 50 · 80 м² в центре Москвы</span>
+      </div>
+
+      <div class="yg-halls">
+
+        <article class="yg-card yg-hall">
+          <div class="yg-hall-preview">
+            <svg viewBox="0 0 400 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="ygH1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <line x1="40" y1="170" x2="360" y2="170" stroke="url(#ygH1)" stroke-width="1.5" opacity="0.65"/>
+              <path d="M130 170 V110 A70 70 0 0 1 270 110 V170" fill="none" stroke="url(#ygH1)" stroke-width="1.6" opacity="0.9"/>
+              <path d="M152 170 V126 A48 48 0 0 1 248 126 V170" fill="none" stroke="url(#ygH1)" stroke-width="1.2" opacity="0.55"/>
+              <line x1="112" y1="30" x2="112" y2="72" stroke="url(#ygH1)" stroke-width="1" opacity="0.5"/>
+              <circle cx="112" cy="78" r="7" fill="none" stroke="#EC4899" stroke-width="1.4"/>
+              <line x1="288" y1="30" x2="288" y2="72" stroke="url(#ygH1)" stroke-width="1" opacity="0.5"/>
+              <circle cx="288" cy="78" r="7" fill="none" stroke="#EC4899" stroke-width="1.4"/>
+              <circle cx="200" cy="92" r="3" fill="#E879F9"/>
+              <circle cx="70" cy="60" r="2" fill="#C4B5FD" opacity="0.7"/>
+              <circle cx="332" cy="52" r="2" fill="#C4B5FD" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="yg-hall-body">
+            <h3 class="yg-h3">Зал Йоги</h3>
+            <p>Спокойное пространство для хатхи, виньясы и йога-нидры: тёплый пол, панорамные окна и мягкий свет.</p>
+            <button class="yg-link-btn" type="button" data-yg-modal="hall-1">
+              Показать больше <span class="yg-arrow">→</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="yg-card yg-hall">
+          <div class="yg-hall-preview">
+            <svg viewBox="0 0 400 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="ygH2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <line x1="40" y1="170" x2="360" y2="170" stroke="url(#ygH2)" stroke-width="1.5" opacity="0.65"/>
+              <path d="M136 170 V104 A64 64 0 0 1 264 104 V170" fill="none" stroke="url(#ygH2)" stroke-width="1.2" opacity="0.35"/>
+              <rect x="72" y="128" width="256" height="14" rx="6" fill="none" stroke="url(#ygH2)" stroke-width="1.6"/>
+              <rect x="136" y="104" width="112" height="24" rx="5" fill="rgba(139,92,246,.12)" stroke="url(#ygH2)" stroke-width="1.4"/>
+              <line x1="100" y1="142" x2="100" y2="170" stroke="url(#ygH2)" stroke-width="1.2"/>
+              <line x1="300" y1="142" x2="300" y2="170" stroke="url(#ygH2)" stroke-width="1.2"/>
+              <line x1="120" y1="116" x2="120" y2="128" stroke="url(#ygH2)" stroke-width="1" opacity="0.6"/>
+              <line x1="280" y1="116" x2="280" y2="128" stroke="url(#ygH2)" stroke-width="1" opacity="0.6"/>
+              <circle cx="248" cy="116" r="2.5" fill="#E879F9"/>
+              <circle cx="66" cy="58" r="2" fill="#C4B5FD" opacity="0.7"/>
+              <circle cx="336" cy="70" r="2" fill="#C4B5FD" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="yg-hall-body">
+            <h3 class="yg-h3">Зал Пилатеса</h3>
+            <p>Шесть реформеров, студийные кольца и всё для точной работы с телом. Индивидуальные и мини-группы.</p>
+            <button class="yg-link-btn" type="button" data-yg-modal="hall-2">
+              Показать больше <span class="yg-arrow">→</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="yg-card yg-hall">
+          <div class="yg-hall-preview">
+            <svg viewBox="0 0 400 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="ygH3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <line x1="40" y1="170" x2="360" y2="170" stroke="url(#ygH3)" stroke-width="1.5" opacity="0.65"/>
+              <path d="M120 170 A80 80 0 0 1 280 170" fill="none" stroke="url(#ygH3)" stroke-width="1.4" opacity="0.5"/>
+              <path d="M150 24 C 128 80 146 130 200 170" fill="none" stroke="url(#ygH3)" stroke-width="1.6"/>
+              <path d="M250 24 C 272 80 254 130 200 170" fill="none" stroke="url(#ygH3)" stroke-width="1.6"/>
+              <circle cx="150" cy="20" r="3" fill="#E879F9"/>
+              <circle cx="250" cy="20" r="3" fill="#E879F9"/>
+              <line x1="200" y1="24" x2="200" y2="62" stroke="url(#ygH3)" stroke-width="1" opacity="0.35"/>
+              <circle cx="70" cy="64" r="2" fill="#C4B5FD" opacity="0.7"/>
+              <circle cx="330" cy="58" r="2" fill="#C4B5FD" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="yg-hall-body">
+            <h3 class="yg-h3">Зал Аэробики</h3>
+            <p>Зеркальная стена, гамаки для аэростретчинга и свободное пространство для функциональных тренировок.</p>
+            <button class="yg-link-btn" type="button" data-yg-modal="hall-3">
+              Показать больше <span class="yg-arrow">→</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       РАСПИСАНИЕ
+       ============================================================ -->
+  <section class="yg-section" id="yg-schedule">
+    <div class="yg-container">
+
+      <div class="yg-section-head">
+        <span class="yg-eyebrow">Расписание</span>
+        <h2 class="yg-h2">Расписание на сегодня</h2>
+        <p class="yg-lead">Выберите направление — покажем подходящие занятия. Запись занимает меньше минуты.</p>
+      </div>
+
+      <div class="yg-filter" role="tablist" aria-label="Фильтр расписания">
+        <button class="yg-chip is-active" type="button" role="tab" aria-selected="true" data-filter="all">Все</button>
+        <button class="yg-chip" type="button" role="tab" aria-selected="false" data-filter="yoga">Йога</button>
+        <button class="yg-chip" type="button" role="tab" aria-selected="false" data-filter="pilates">Пилатес</button>
+        <button class="yg-chip" type="button" role="tab" aria-selected="false" data-filter="stretch">Растяжка</button>
+      </div>
+
+      <div class="yg-schedule-list" id="ygScheduleList">
+
+        <div class="yg-slot" data-cat="yoga">
+          <div class="yg-slot-time">08:00</div>
+          <div>
+            <div class="yg-slot-title">Хатха-йога</div>
+            <div class="yg-slot-sub">Анна · 60 минут · любой уровень</div>
+          </div>
+          <div class="yg-slot-hall">Зал йоги</div>
+          <div class="yg-slot-spots">5 мест</div>
+          <button class="yg-btn yg-btn-sm yg-btn-ghost" type="button" data-program="Хатха-йога">Записаться</button>
+        </div>
+
+        <div class="yg-slot" data-cat="pilates">
+          <div class="yg-slot-time">09:30</div>
+          <div>
+            <div class="yg-slot-title">Пилатес на реформерах</div>
+            <div class="yg-slot-sub">Мария · 50 минут · мини-группа</div>
+          </div>
+          <div class="yg-slot-hall">Зал пилатеса</div>
+          <div class="yg-slot-spots">3 места</div>
+          <button class="yg-btn yg-btn-sm yg-btn-ghost" type="button" data-program="Пилатес">Записаться</button>
+        </div>
+
+        <div class="yg-slot" data-cat="stretch">
+          <div class="yg-slot-time">11:00</div>
+          <div>
+            <div class="yg-slot-title">Аэростретчинг</div>
+            <div class="yg-slot-sub">Ольга · 60 минут · гамаки</div>
+          </div>
+          <div class="yg-slot-hall">Зал аэробики</div>
+          <div class="yg-slot-spots">4 места</div>
+          <button class="yg-btn yg-btn-sm yg-btn-ghost" type="button" data-program="Аэростретчинг">Записаться</button>
+        </div>
+
+        <div class="yg-slot" data-cat="stretch">
+          <div class="yg-slot-time">13:00</div>
+          <div>
+            <div class="yg-slot-title">Функциональная растяжка</div>
+            <div class="yg-slot-sub">Дмитрий · 45 минут · средний уровень</div>
+          </div>
+          <div class="yg-slot-hall">Зал аэробики</div>
+          <div class="yg-slot-spots">6 мест</div>
+          <button class="yg-btn yg-btn-sm yg-btn-ghost" type="button" data-program="Функциональная растяжка">Записаться</button>
+        </div>
+
+        <div class="yg-slot" data-cat="yoga">
+          <div class="yg-slot-time">18:00</div>
+          <div>
+            <div class="yg-slot-title">Виняса-флоу</div>
+            <div class="yg-slot-sub">Анна · 75 минут · динамичная практика</div>
+          </div>
+          <div class="yg-slot-hall">Зал йоги</div>
+          <div class="yg-slot-spots">2 места</div>
+          <button class="yg-btn yg-btn-sm yg-btn-ghost" type="button" data-program="Виняса-флоу">Записаться</button>
+        </div>
+
+        <div class="yg-slot" data-cat="pilates">
+          <div class="yg-slot-time">19:30</div>
+          <div>
+            <div class="yg-slot-title">Пилатес: базовая практика</div>
+            <div class="yg-slot-sub">Мария · 50 минут · маты и реформеры</div>
+          </div>
+          <div class="yg-slot-hall">Зал пилатеса</div>
+          <div class="yg-slot-spots">есть места</div>
+          <button class="yg-btn yg-btn-sm yg-btn-ghost" type="button" data-program="Пилатес">Записаться</button>
+        </div>
+
+        <div class="yg-slot" data-cat="yoga">
+          <div class="yg-slot-time">20:30</div>
+          <div>
+            <div class="yg-slot-title">Йога-нидра</div>
+            <div class="yg-slot-sub">Ольга · 60 минут · расслабление</div>
+          </div>
+          <div class="yg-slot-hall">Зал йоги</div>
+          <div class="yg-slot-spots is-full">лист ожидания</div>
+          <button class="yg-btn yg-btn-sm yg-btn-ghost" type="button" data-program="Йога-нидра">Записаться</button>
+        </div>
+
+      </div>
+
+      <p class="yg-schedule-note">
+        Показано занятий: <span class="yg-schedule-count" id="ygCount">7</span>.
+        Расписание обновляется каждую неделю — актуальные места уточняйте у администратора.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ОТЗЫВЫ
+       ============================================================ -->
+  <section class="yg-section" id="yg-reviews">
+    <div class="yg-container">
+
+      <div class="yg-section-head">
+        <span class="yg-eyebrow">Отзывы</span>
+        <h2 class="yg-h2">1000+ довольных клиентов</h2>
+        <p class="yg-lead">Средняя оценка студии — 4,9 из 5 по отзывам на Яндекс Картах и в Telegram.</p>
+      </div>
+
+      <div class="yg-reviews">
+
+        <article class="yg-card yg-review">
+          <div class="yg-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="yg-review-text">Пришла на пробное по скидке, думала — схожу один раз. Осталась на абонемент: после месяца пилатеса перестала болеть спина, а походка стала легче.</p>
+          <div class="yg-review-foot">
+            <span class="yg-avatar" aria-hidden="true">ЕК</span>
+            <div>
+              <div class="yg-review-name">Екатерина</div>
+              <div class="yg-review-role">Пилатес · занимается 4 месяца</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="yg-card yg-review">
+          <div class="yg-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="yg-review-text">Аэростретчинг — это отдельная любовь. Тренер страхует на каждом элементе, объясняет всё по шагам. После занятия тело как будто новое, а зал — очень красивый.</p>
+          <div class="yg-review-foot">
+            <span class="yg-avatar" aria-hidden="true">МА</span>
+            <div>
+              <div class="yg-review-name">Марина</div>
+              <div class="yg-review-role">Аэростретчинг · занимается 2 месяца</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="yg-card yg-review">
+          <div class="yg-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="yg-review-text">Ходил с нуля, думал, что йога — это не для меня. На первом занятии подобрали нагрузку под спину, и уже через месяц я могу сидеть в позе без боли. Атмосфера — отдельное удовольствие.</p>
+          <div class="yg-review-foot">
+            <span class="yg-avatar" aria-hidden="true">АЛ</span>
+            <div>
+              <div class="yg-review-name">Алексей</div>
+              <div class="yg-review-role">Хатха-йога · занимается 5 месяцев</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ФОРМА ЗАПИСИ + КОНТАКТЫ
+       ============================================================ -->
+  <section class="yg-section" id="yg-contacts">
+    <div class="yg-container">
+
+      <div class="yg-contact-grid">
+
+        <div class="yg-contact-aside">
+          <span class="yg-eyebrow">Запись</span>
+          <h2 class="yg-h2">Начните с первого занятия</h2>
+          <p class="yg-lead">Оставьте контакты — администратор подберёт удобное время и закрепит за вами скидку 30% на первое занятие.</p>
+
+          <div class="yg-contact-list">
+            <div class="yg-contact-item">
+              <span class="yg-contact-label">Адрес</span>
+              <span class="yg-contact-value">г. Москва, ул. Большая Дмитровка, д. 12, стр. 1<br>5 минут от м. «Чеховская»</span>
+            </div>
+            <div class="yg-contact-item">
+              <span class="yg-contact-label">Телефон</span>
+              <span class="yg-contact-value"><a href="tel:+74950000000">+7 (495) 000-00-00</a></span>
+            </div>
+            <div class="yg-contact-item">
+              <span class="yg-contact-label">Telegram</span>
+              <span class="yg-contact-value"><a href="https://t.me/aura_yoga" target="_blank" rel="noopener">@aura_yoga</a></span>
+            </div>
+            <div class="yg-contact-item">
+              <span class="yg-contact-label">Часы работы</span>
+              <span class="yg-contact-value">Пн–Вс, 07:30–22:00</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="yg-card yg-form-card" id="ygForm" novalidate>
+          <div class="yg-field">
+            <label for="ygName">Ваше имя</label>
+            <input type="text" id="ygName" name="name" placeholder="Как к вам обращаться" autocomplete="name" required>
+          </div>
+
+          <div class="yg-field">
+            <label for="ygPhone">Телефон</label>
+            <input type="tel" id="ygPhone" name="phone" placeholder="+7 900 000-00-00" autocomplete="tel" required>
+          </div>
+
+          <div class="yg-field">
+            <label for="ygProgram">Направление</label>
+            <div class="yg-select-wrap">
+              <select id="ygProgram" name="program">
+                <option value="Пока не выбрала">Пока не выбрала</option>
+                <option value="Хатха-йога">Хатха-йога</option>
+                <option value="Виняса-флоу">Виняса-флоу</option>
+                <option value="Йога-нидра">Йога-нидра</option>
+                <option value="Пилатес">Пилатес</option>
+                <option value="Аэростретчинг">Аэростретчинг</option>
+                <option value="Функциональная растяжка">Функциональная растяжка</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="yg-consent" id="ygConsentWrap">
+            <input type="checkbox" id="ygConsent" name="consent">
+            <span class="yg-consent-box" aria-hidden="true"></span>
+            <span class="yg-consent-text">
+              Я даю согласие на обработку персональных данных в соответствии с
+              <button type="button" id="ygPrivacyLink">Политикой конфиденциальности</button>
+            </span>
+          </label>
+
+          <button type="submit" class="yg-btn yg-btn-block" id="ygSubmit" disabled>
+            Записаться со скидкой <span class="yg-arrow">→</span>
+          </button>
+
+          <p class="yg-form-note">
+            После отправки с вами свяжется администратор студии. Скидка 30% действует на первое занятие.
+          </p>
+
+          <div class="yg-form-success" id="ygFormSuccess" role="status" aria-live="polite"></div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ПОДВАЛ
+       ============================================================ -->
+  <footer class="yg-footer">
+    <div class="yg-container">
+
+      <div class="yg-footer-top">
+        <div class="yg-footer-brand">
+          <a href="#yg-top" class="yg-logo">AURA <em>·</em> YOGA</a>
+          <p>Студия йоги, пилатеса и функциональных тренировок в центре Москвы. Три зала, 12+ направлений и тренеры, которые следят за техникой.</p>
+        </div>
+
+        <div class="yg-requisites">
+          <span class="yg-req-line">Студия AURA YOGA · <b>ИП Соколова Анна Дмитриевна</b></span>
+          <span class="yg-req-line">ИНН: [укажите ИНН] · ОГРНИП: [укажите ОГРНИП]</span>
+          <span class="yg-req-line">Адрес: 125009, г. Москва, ул. Большая Дмитровка, д. 12, стр. 1</span>
+          <span class="yg-req-line">
+            Telegram: <a href="https://t.me/aura_yoga" target="_blank" rel="noopener">@aura_yoga</a> · Телефон: <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+          </span>
+          <span class="yg-req-muted">
+            Информация на сайте носит справочный характер и не является публичной офертой.
+            Скидка 30% на первое занятие не суммируется с другими акциями и действует для новых клиентов.
+          </span>
+        </div>
+      </div>
+
+      <div class="yg-footer-bottom">
+        <span>© 2027 AURA YOGA. Все права защищены.</span>
+        <a href="#" id="ygPrivacyFooter">Политика конфиденциальности</a>
+        <span class="yg-cookie-note">
+          Сайт использует файлы cookie для корректной работы интерфейса и анализа статистики посещений.
+          Продолжая использовать сайт, вы соглашаетесь с их обработкой.
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+</div><!-- /yg-layer -->
+
+<!-- ============================================================
+     МОДАЛЬНОЕ ОКНО
+     ============================================================ -->
+<div class="yg-modal" id="ygModal" role="dialog" aria-modal="true" aria-labelledby="ygModalTitle" aria-hidden="true">
+  <div class="yg-modal-backdrop" data-yg-close></div>
+  <div class="yg-modal-dialog">
+    <button class="yg-modal-close" type="button" data-yg-close aria-label="Закрыть">×</button>
+    <div class="yg-modal-head">
+      <h3 id="ygModalTitle">Заголовок</h3>
+      <p id="ygModalSubtitle"></p>
+    </div>
+    <div class="yg-modal-body" id="ygModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var root = document.getElementById('yoga-root');
+  if (!root) return;
+
+  var $  = function(sel){ return root.querySelector(sel); };
+  var $$ = function(sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+
+  /* ==========================================================
+     ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРЯМ
+     ========================================================== */
+  $$('a[href^="#yg-"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href');
+      var target = root.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 16;
+      if ('scrollBehavior' in document.documentElement.style) {
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      } else {
+        window.scrollTo(0, top);
+      }
+      closeMobileNav();
+    });
+  });
+
+  /* ==========================================================
+     МОБИЛЬНОЕ МЕНЮ
+     ========================================================== */
+  var burger = $('#ygBurger');
+  var mobileNav = $('#ygMobileNav');
+
+  function closeMobileNav(){
+    if (!burger || !mobileNav) return;
+    mobileNav.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+
+  if (burger && mobileNav) {
+    burger.addEventListener('click', function(){
+      var open = mobileNav.classList.toggle('is-open');
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ==========================================================
+     МОДАЛЬНОЕ ОКНО
+     ========================================================== */
+  var modal = $('#ygModal');
+  var modalTitle = $('#ygModalTitle');
+  var modalSubtitle = $('#ygModalSubtitle');
+  var modalBody = $('#ygModalBody');
+
+  function openModal(title, subtitle, html){
+    if (!modal) return;
+    modalTitle.textContent = title;
+    modalSubtitle.textContent = subtitle || '';
+    modalSubtitle.style.display = subtitle ? '' : 'none';
+    modalBody.innerHTML = html;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    modalBody.scrollTop = 0;
+  }
+
+  function closeModal(){
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+  }
+
+  if (modal) {
+    $$('[data-yg-close]').forEach(function(el){
+      el.addEventListener('click', closeModal);
+    });
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+
+  /* ---------- контент модалок ---------- */
+  var privacyHTML =
+    '<h4>1. Общие положения</h4>' +
+    '<p>Настоящая Политика конфиденциальности определяет порядок обработки и меры по защите персональных данных пользователей сайта студии AURA YOGA. Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>' +
+    '<p>Оператор персональных данных — ИП Соколова Анна Дмитриевна (студия AURA YOGA), ИНН [укажите ИНН], ОГРНИП [укажите ОГРНИП], адрес: 125009, г. Москва, ул. Большая Дмитровка, д. 12, стр. 1. Контакт для обращений: Telegram <a href="https://t.me/aura_yoga" target="_blank" rel="noopener">@aura_yoga</a>, телефон <a href="tel:+74950000000">+7 (495) 000-00-00</a>.</p>' +
+
+    '<h4>2. Какие данные обрабатываются</h4>' +
+    '<p>Оператор обрабатывает только те данные, которые пользователь указывает добровольно в форме записи:</p>' +
+    '<ul>' +
+    '<li>имя (как к вам обращаться);</li>' +
+    '<li>номер телефона;</li>' +
+    '<li>выбранное направление и содержание обращения, если оно указано в переписке;</li>' +
+    '<li>обезличенные технические данные посещения сайта (тип устройства, браузер, источник перехода), если они собираются средствами систем аналитики.</li>' +
+    '</ul>' +
+    '<p>Сайт не запрашивает и не обрабатывает паспортные данные, номера банковских карт и сведения, относящиеся к специальным категориям персональных данных.</p>' +
+
+    '<h4>3. Цели обработки</h4>' +
+    '<ul>' +
+    '<li>связь с пользователем по оставленной заявке и подбор удобного времени занятия;</li>' +
+    '<li>подтверждение записи и информирование об изменениях в расписании;</li>' +
+    '<li>заключение и исполнение договора на оказание физкультурно-оздоровительных услуг;</li>' +
+    '<li>информирование об акциях и специальных предложениях — только при отдельном согласии.</li>' +
+    '</ul>' +
+
+    '<h4>4. Правовые основания</h4>' +
+    '<p>Обработка осуществляется на основании согласия субъекта персональных данных, выраженного проставлением отметки в соответствующем поле формы, а также в целях исполнения договора, стороной которого является субъект персональных данных (п. 5 ч. 1 ст. 6 ФЗ № 152-ФЗ).</p>' +
+
+    '<h4>5. Передача данных третьим лицам</h4>' +
+    '<p>Персональные данные не продаются и не передаются третьим лицам, за исключением случаев, прямо предусмотренных законодательством Российской Федерации. Для приёма и обработки заявок могут использоваться технические сервисы (мессенджеры, CRM-системы, сервисы хостинга) в объёме, минимально необходимом для оказания услуг.</p>' +
+
+    '<h4>6. Хранение и защита данных</h4>' +
+    '<p>Данные хранятся не дольше, чем это необходимо для целей обработки, до истечения срока действия договора и обязательных сроков хранения документов, установленных законодательством РФ. Оператор принимает необходимые организационные и технические меры для защиты персональных данных от неправомерного доступа, изменения, раскрытия и распространения.</p>' +
+
+    '<h4>7. Права субъекта персональных данных</h4>' +
+    '<p>Вы вправе: запросить сведения об обработке ваших данных; потребовать их уточнения, блокирования или удаления; отозвать согласие на обработку. Для реализации этих прав напишите в Telegram <a href="https://t.me/aura_yoga" target="_blank" rel="noopener">@aura_yoga</a>. Обращение рассматривается в срок до 10 рабочих дней.</p>' +
+    '<p>Отзыв согласия не влияет на законность обработки, осуществлённой до момента отзыва, и может сделать невозможным исполнение обязательств по договору.</p>' +
+
+    '<h4>8. Файлы cookie и локальное хранилище</h4>' +
+    '<p>Сайт может использовать файлы cookie и локальное хранилище браузера для корректной работы интерфейса и анализа статистики посещений. Эти данные не покидают ваше устройство и могут быть удалены вами в настройках браузера в любой момент.</p>' +
+
+    '<h4>9. Заключительные положения</h4>' +
+    '<p>Оператор вправе вносить изменения в настоящую Политику. Актуальная редакция всегда размещена на этой странице. Продолжая использовать сайт, вы подтверждаете, что ознакомлены с Политикой и согласны с её условиями.</p>' +
+    '<p class="yg-small">Редакция от [дата]. Оператор: ИП Соколова Анна Дмитриевна (студия AURA YOGA), ИНН [укажите ИНН], ОГРНИП [укажите ОГРНИП].</p>';
+
+  var modals = {
+
+    'hall-1': {
+      title: 'Зал Йоги',
+      subtitle: 'Спокойные практики · 65 м²',
+      html:
+        '<p>Пространство для хатхи, виньясы и йога-нидры. Мягкий свет, тёплый пол и панорамные окна — здесь легко замедлиться уже с порога.</p>' +
+        '<h4>Что есть в зале</h4>' +
+        '<ul>' +
+        '<li>коврики, блоки, болстеры и пледы для каждой практики;</li>' +
+        '<li>тёплый пол и приглушённый свет;</li>' +
+        '<li>панорамные окна и система вентиляции;</li>' +
+        '<li>зона хранения личных вещей.</li>' +
+        '</ul>' +
+        '<h4>Вместимость</h4>' +
+        '<p>До 14 человек на групповом занятии. На хатху и нидру — до 12, чтобы тренер успевал уделить внимание каждому.</p>' +
+        '<h4>Направления</h4>' +
+        '<p>Хатха-йога, виньяса-флоу, йога-нидра, индивидуальные практики.</p>'
+    },
+
+    'hall-2': {
+      title: 'Зал Пилатеса',
+      subtitle: 'Реформеры и точная работа с телом · 50 м²',
+      html:
+        '<p>Шесть реформеров, студийные кольца и всё для точной работы с телом. Зал рассчитан на мини-группы и индивидуальные занятия.</p>' +
+        '<h4>Что есть в зале</h4>' +
+        '<ul>' +
+        '<li>6 реформеров, Cadillac и стулья;</li>' +
+        '<li>студийные кольца, эспандеры и малые мячи;</li>' +
+        '<li>зеркальная стена для контроля техники;</li>' +
+        '<li>коврики и подушки для матовых практик.</li>' +
+        '</ul>' +
+        '<h4>Вместимость</h4>' +
+        '<p>До 6 человек на реформерах и до 10 на матовых занятиях. Индивидуальные тренировки — по записи.</p>' +
+        '<h4>Направления</h4>' +
+        '<p>Пилатес на реформерах, базовая практика на матах, индивидуальные занятия, реабилитационные программы.</p>'
+    },
+
+    'hall-3': {
+      title: 'Зал Аэробики',
+      subtitle: 'Функциональные тренировки и гамаки · 80 м²',
+      html:
+        '<p>Самый большой зал студии: зеркальная стена, гамаки для аэростретчинга и свободное пространство для функциональных тренировок.</p>' +
+        '<h4>Что есть в зале</h4>' +
+        '<ul>' +
+        '<li>гамаки для аэростретчинга с проверенной системой крепления;</li>' +
+        '<li>степ-платформы, функциональные петли и гантели;</li>' +
+        '<li>зеркальная стена и музыкальная система;</li>' +
+        '<li>коврики для растяжки и мобильности.</li>' +
+        '</ul>' +
+        '<h4>Вместимость</h4>' +
+        '<p>До 16 человек на функциональных тренировках, до 8 — на аэростретчинге.</p>' +
+        '<h4>Направления</h4>' +
+        '<p>Аэростретчинг, функциональная растяжка, функциональные тренировки, групповые программы.</p>'
+    }
+  };
+
+  $$('[data-yg-modal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-yg-modal');
+      var data = modals[key];
+      if (!data) return;
+      openModal(data.title, data.subtitle, data.html);
+    });
+  });
+
+  var privacyLink = $('#ygPrivacyLink');
+  var privacyFooter = $('#ygPrivacyFooter');
+
+  function openPrivacy(e){
+    if (e) e.preventDefault();
+    openModal('Политика конфиденциальности', 'Обработка персональных данных в соответствии с ФЗ № 152-ФЗ', privacyHTML);
+  }
+
+  if (privacyLink) privacyLink.addEventListener('click', openPrivacy);
+  if (privacyFooter) privacyFooter.addEventListener('click', openPrivacy);
+
+  /* ==========================================================
+     ФИЛЬТР РАСПИСАНИЯ
+     ========================================================== */
+  var chips = $$('.yg-chip');
+  var slots = $$('.yg-slot');
+  var counter = $('#ygCount');
+
+  function applyFilter(cat){
+    var shown = 0;
+    slots.forEach(function(slot){
+      var match = (cat === 'all') || (slot.getAttribute('data-cat') === cat);
+      slot.classList.toggle('is-hidden', !match);
+      if (match) shown++;
+    });
+    if (counter) counter.textContent = String(shown);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('is-active');
+        c.setAttribute('aria-selected', 'false');
+      });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-selected', 'true');
+      applyFilter(chip.getAttribute('data-filter'));
+    });
+  });
+
+  applyFilter('all');
+
+  /* ==========================================================
+     КНОПКИ «ЗАПИСАТЬСЯ» → ФОРМА
+     ========================================================== */
+  var programSelect = $('#ygProgram');
+
+  function goToForm(program){
+    if (programSelect && program) {
+      for (var i = 0; i < programSelect.options.length; i++){
+        if (programSelect.options[i].value === program){
+          programSelect.selectedIndex = i;
+          break;
+        }
+      }
+    }
+    var formCard = $('#ygForm');
+    if (!formCard) return;
+    var top = formCard.getBoundingClientRect().top + window.pageYOffset - 16;
+    if ('scrollBehavior' in document.documentElement.style) {
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    } else {
+      window.scrollTo(0, top);
+    }
+    window.setTimeout(function(){
+      var nameInput = $('#ygName');
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    }, 650);
+  }
+
+  $$('[data-program]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      goToForm(btn.getAttribute('data-program'));
+    });
+  });
+
+  /* ==========================================================
+     ФОРМА ЗАПИСИ
+     ========================================================== */
+  var form = $('#ygForm');
+  var nameInput = $('#ygName');
+  var phoneInput = $('#ygPhone');
+  var consentInput = $('#ygConsent');
+  var consentWrap = $('#ygConsentWrap');
+  var submitBtn = $('#ygSubmit');
+  var formSuccess = $('#ygFormSuccess');
+
+  function updateSubmitState(){
+    if (!submitBtn || !consentInput) return;
+    if (consentInput.checked) {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('is-disabled');
+    } else {
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-disabled');
+    }
+  }
+
+  if (consentInput) {
+    consentInput.addEventListener('change', function(){
+      updateSubmitState();
+      if (consentInput.checked && consentWrap) consentWrap.classList.remove('is-invalid');
+    });
+  }
+  updateSubmitState();
+
+  [nameInput, phoneInput].forEach(function(input){
+    if (!input) return;
+    input.addEventListener('input', function(){
+      input.classList.remove('is-invalid');
+    });
+  });
+
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if (submitBtn && submitBtn.disabled) return;
+
+      var valid = true;
+
+      if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
+        nameInput.classList.add('is-invalid');
+        valid = false;
+      }
+
+      var digits = phoneInput.value.replace(/\D/g, '');
+      if (digits.length < 10) {
+        phoneInput.classList.add('is-invalid');
+        valid = false;
+      }
+
+      if (!consentInput.checked) {
+        consentWrap.classList.add('is-invalid');
+        valid = false;
+      }
+
+      if (!valid) {
+        var firstInvalid = form.querySelector('.is-invalid');
+        if (firstInvalid && firstInvalid.scrollIntoView) {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      /* ---------- ЗДЕСЬ ПОДКЛЮЧАЕТСЯ ОТПРАВКА ----------
+         Пример: fetch('https://ваш-эндпоинт', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({
+             name: nameInput.value.trim(),
+             phone: phoneInput.value.trim(),
+             program: programSelect ? programSelect.value : ''
+           })
+         });
+      ------------------------------------------------- */
+
+      if (formSuccess) {
+        formSuccess.textContent = 'Спасибо, ' + nameInput.value.trim() + '! Заявка отправлена — администратор свяжется с вами в течение 15 минут в рабочее время.';
+        formSuccess.classList.add('is-visible');
+      }
+
+      form.reset();
+      if (consentWrap) consentWrap.classList.remove('is-invalid');
+      updateSubmitState();
+
+      window.setTimeout(function(){
+        if (formSuccess) formSuccess.classList.remove('is-visible');
+      }, 9000);
+    });
+  }
+
+})();
+</script>
+
+</div>
+<!-- ============================================================
+     КОНЕЦ БЛОКА ДЛЯ TILDA (T123)
+     ============================================================ -->
+
+</body>
+</html>
+
+```

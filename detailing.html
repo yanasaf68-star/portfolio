@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DETAIL.STUDIO — премиальный детейлинг автомобилей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DETAIL.STUDIO — все стили строго под #detailing-root
+   ============================================================ */
+#detailing-root{
+  --bg:#0B0A10;
+  --panel:#14151A;
+  --panel-2:#0E0F14;
+  --line:rgba(255,255,255,.08);
+  --line-soft:rgba(255,255,255,.06);
+  --amber:#F59E0B;
+  --amber-2:#FFB020;
+  --steel:#38BDF8;
+  --text:#EDEDF2;
+  --muted:#9A9AA8;
+  --display:'Manrope','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  width:100%;
+  margin:0;
+  padding:0;
+  background:#0B0A10 !important;
+  color:var(--text) !important;
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  font-weight:400;
+  text-align:left;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  position:relative;
+  isolation:isolate;
+}
+#detailing-root *,
+#detailing-root *::before,
+#detailing-root *::after{box-sizing:border-box;}
+#detailing-root h1,
+#detailing-root h2,
+#detailing-root h3,
+#detailing-root h4,
+#detailing-root p,
+#detailing-root ul,
+#detailing-root li,
+#detailing-root figure,
+#detailing-root form{margin:0;padding:0;}
+#detailing-root ul{list-style:none;}
+#detailing-root a{color:inherit;text-decoration:none;}
+#detailing-root button,
+#detailing-root input,
+#detailing-root select{font-family:inherit;font-size:inherit;color:inherit;outline:none;}
+#detailing-root input[type="radio"],
+#detailing-root input[type="checkbox"]{accent-color:var(--amber);}
+#detailing-root img,#detailing-root svg{display:block;max-width:100%;}
+#detailing-root [hidden]{display:none !important;}
+#detailing-root ::selection{background:var(--amber);color:#0B0A10;}
+#detailing-root .svg-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+#detailing-root .wrap{width:100%;max-width:1220px;margin:0 auto;padding:0 24px;}
+
+/* ---------- Кнопки ---------- */
+#detailing-root .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 26px;border-radius:11px;border:1px solid transparent;
+  font-family:var(--display);font-weight:700;font-size:15px;line-height:1.2;
+  letter-spacing:.01em;text-align:center;cursor:pointer;white-space:nowrap;
+  transition:transform .18s ease,background .2s ease,border-color .2s ease,color .2s ease;
+}
+#detailing-root .btn--amber{background:linear-gradient(180deg,var(--amber-2),var(--amber));color:#17110A;border-color:var(--amber);}
+#detailing-root .btn--amber:hover{background:linear-gradient(180deg,#FFC247,#FFA912);transform:translateY(-1px);}
+#detailing-root .btn--ghost{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.16);color:var(--text);}
+#detailing-root .btn--ghost:hover{border-color:rgba(56,189,248,.55);color:#fff;transform:translateY(-1px);}
+#detailing-root .btn--sm{padding:11px 20px;font-size:14px;border-radius:10px;}
+#detailing-root .btn--full{width:100%;}
+#detailing-root .link{color:#FFD79A;border-bottom:1px solid rgba(245,158,11,.45);transition:border-color .2s,color .2s;}
+#detailing-root .link:hover{color:#fff;border-color:rgba(255,255,255,.6);}
+
+/* ---------- Шапка ---------- */
+#detailing-root .hdr{
+  position:sticky;top:0;z-index:60;
+  background:rgba(11,10,16,.88);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-soft);
+}
+#detailing-root .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:22px;height:78px;}
+#detailing-root .logo{display:inline-flex;align-items:center;gap:11px;flex:0 0 auto;}
+#detailing-root .logo__mark{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(245,158,11,.22),rgba(56,189,248,.14));
+  border:1px solid rgba(245,158,11,.45);
+}
+#detailing-root .logo__text{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.07em;color:#fff;}
+#detailing-root .logo__dot{color:var(--amber);}
+#detailing-root .nav{display:flex;align-items:center;gap:28px;}
+#detailing-root .nav a{position:relative;font-size:14.5px;font-weight:500;color:#A6A6B4;padding:6px 0;transition:color .2s;}
+#detailing-root .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--amber);transition:right .25s ease;}
+#detailing-root .nav a:hover{color:var(--text);}
+#detailing-root .nav a:hover::after{right:0;}
+#detailing-root .hdr__actions{display:flex;align-items:center;gap:16px;flex:0 0 auto;}
+#detailing-root .hdr__tel{font-family:var(--display);font-weight:700;font-size:15px;color:#fff;transition:color .2s;}
+#detailing-root .hdr__tel:hover{color:var(--amber);}
+#detailing-root .burger{
+  display:none;width:42px;height:42px;border-radius:11px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);background:var(--panel-2);
+  align-items:center;justify-content:center;
+}
+#detailing-root .burger span{display:block;width:18px;height:1.5px;background:#EDEDF2;position:relative;}
+#detailing-root .burger span::before,#detailing-root .burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:#EDEDF2;}
+#detailing-root .burger span::before{top:-6px;}
+#detailing-root .burger span::after{top:6px;}
+
+/* ---------- Первый экран ---------- */
+#detailing-root .hero{
+  position:relative;overflow:hidden;
+  padding:clamp(46px,5.5vw,84px) 0 clamp(54px,6vw,92px);
+  border-bottom:1px solid var(--line-soft);
+}
+#detailing-root .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(900px 480px at 78% 10%,rgba(245,158,11,.10),transparent 62%),
+    radial-gradient(720px 420px at 4% 90%,rgba(56,189,248,.07),transparent 60%);
+}
+#detailing-root .hero__grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,4vw,64px);align-items:center;
+}
+#detailing-root .eyebrow{
+  display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;
+  padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.06);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#B4E4FB;
+}
+#detailing-root .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:0 0 6px;}
+#detailing-root .hero h1{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(32px,4.4vw,56px);line-height:1.07;letter-spacing:-.02em;color:#fff;
+}
+#detailing-root .hero h1 .grad{
+  background:linear-gradient(92deg,#FFC46B 0%,#F59E0B 60%,#D97C05 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+#detailing-root .lead{margin-top:20px;max-width:580px;font-size:17px;line-height:1.62;color:var(--muted);}
+#detailing-root .hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+#detailing-root .hero__stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  margin-top:40px;padding-top:26px;border-top:1px solid var(--line-soft);
+}
+#detailing-root .hero__stat b{display:block;font-family:var(--display);font-weight:800;font-size:22px;color:#fff;letter-spacing:-.01em;}
+#detailing-root .hero__stat span{display:block;margin-top:5px;font-size:12.5px;line-height:1.35;color:var(--muted);}
+#detailing-root .hero__visual{position:relative;}
+#detailing-root .hero__art{width:100%;height:auto;border-radius:24px;}
+
+/* ---------- Секции ---------- */
+#detailing-root .section{padding:clamp(56px,7vw,104px) 0;position:relative;scroll-margin-top:92px;}
+#detailing-root .sec-head{max-width:760px;margin-bottom:clamp(30px,3.6vw,52px);}
+#detailing-root .tag{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
+  padding:6px 13px;border-radius:999px;
+  border:1px solid rgba(245,158,11,.32);background:rgba(245,158,11,.07);
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);
+}
+#detailing-root .sec-head h2{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(27px,3.5vw,43px);line-height:1.1;letter-spacing:-.015em;color:#fff;
+}
+#detailing-root .sec-head p{margin-top:15px;font-size:16.5px;line-height:1.62;color:var(--muted);}
+
+/* ---------- Калькулятор ---------- */
+#detailing-root .calc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start;}
+#detailing-root .calc__panel{
+  background:linear-gradient(180deg,#14151A,#101116);
+  border:1px solid var(--line);border-radius:18px;
+  padding:clamp(20px,2.4vw,30px);
+}
+#detailing-root .calc__label{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.02em;color:#C9C9D6;}
+#detailing-root .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 28px;}
+#detailing-root .seg__item{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  padding:15px 10px;border-radius:12px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.10);background:var(--panel-2);
+  font-family:var(--display);font-weight:700;font-size:15px;color:#B4B4C2;
+  transition:border-color .2s,background .2s,color .2s;
+}
+#detailing-root .seg__item input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;}
+#detailing-root .seg__item:hover{border-color:rgba(255,255,255,.22);color:#fff;}
+#detailing-root .seg__item:has(input:checked){
+  border-color:var(--amber);background:rgba(245,158,11,.10);color:#FFD79A;
+}
+#detailing-root .seg__item:has(input:focus-visible){outline:2px solid rgba(56,189,248,.75);outline-offset:2px;}
+#detailing-root .svc{
+  display:flex;align-items:center;gap:14px;cursor:pointer;
+  padding:16px 18px;margin-bottom:10px;border-radius:14px;
+  border:1px solid var(--line);background:var(--panel-2);
+  transition:border-color .2s,background .2s;
+}
+#detailing-root .svc:last-of-type{margin-bottom:0;}
+#detailing-root .svc__input{position:absolute;opacity:0;width:0;height:0;}
+#detailing-root .svc__box{
+  position:relative;flex:0 0 20px;width:20px;height:20px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.22);background:#0B0A10;
+  transition:background .18s,border-color .18s;
+}
+#detailing-root .svc__box::after{
+  content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+  border:solid #17110A;border-width:0 2px 2px 0;transform:rotate(45deg);
+  opacity:0;transition:opacity .15s;
+}
+#detailing-root .svc__input:checked + .svc__box{background:linear-gradient(180deg,var(--amber-2),var(--amber));border-color:var(--amber);}
+#detailing-root .svc__input:checked + .svc__box::after{opacity:1;}
+#detailing-root .svc__input:focus-visible + .svc__box{outline:2px solid rgba(56,189,248,.8);outline-offset:2px;}
+#detailing-root .svc:has(.svc__input:checked){border-color:rgba(245,158,11,.42);background:rgba(245,158,11,.06);}
+#detailing-root .svc__body{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0;}
+#detailing-root .svc__name{font-family:var(--display);font-weight:700;font-size:15.5px;color:#F1F1F6;}
+#detailing-root .svc__meta{font-size:13px;color:var(--muted);line-height:1.4;}
+#detailing-root .svc__price{flex:0 0 auto;font-family:var(--display);font-weight:700;font-size:15px;color:#FFD79A;white-space:nowrap;}
+
+#detailing-root .calc__total{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:14px;
+  padding:26px;border-radius:18px;
+  background:linear-gradient(180deg,#171820,#101116);
+  border:1px solid rgba(245,158,11,.28);
+}
+#detailing-root .calc__total::before{
+  content:"";position:absolute;top:-90px;right:-90px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.18),transparent 68%);pointer-events:none;
+}
+#detailing-root .total__head{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+#detailing-root .total__price{font-family:var(--display);font-weight:800;font-size:clamp(32px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;color:#fff;}
+#detailing-root .total__row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:12px;border-top:1px solid var(--line-soft);
+  font-size:14px;color:var(--muted);
+}
+#detailing-root .total__row b{font-family:var(--display);font-weight:700;color:#F1F1F6;font-size:15px;}
+#detailing-root .total__note{font-size:12.5px;line-height:1.5;color:#7E7E8C;}
+#detailing-root .total__fineprint{font-size:11.5px;line-height:1.45;color:#6E6E7C;}
+
+/* ---------- Карточки услуг ---------- */
+#detailing-root .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+#detailing-root .card{
+  position:relative;display:flex;flex-direction:column;
+  padding:26px;border-radius:16px;
+  background:linear-gradient(180deg,#16171D,#121317);
+  border:1px solid var(--line);
+  transition:border-color .22s,transform .22s,background .22s;
+}
+#detailing-root .card::before{
+  content:"";position:absolute;top:0;left:26px;width:42px;height:2px;
+  background:linear-gradient(90deg,var(--amber),rgba(245,158,11,0));
+}
+#detailing-root .card:hover{border-color:rgba(245,158,11,.42);transform:translateY(-3px);}
+#detailing-root .card__title{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.25;color:#fff;}
+#detailing-root .card__price{margin-top:12px;font-family:var(--display);font-weight:800;font-size:22px;color:#FFC46B;letter-spacing:-.01em;}
+#detailing-root .card__text{margin-top:14px;font-size:14px;line-height:1.6;color:var(--muted);}
+#detailing-root .card__list{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:8px;}
+#detailing-root .card__list li{position:relative;padding-left:18px;font-size:13px;color:#B9B9C6;line-height:1.45;}
+#detailing-root .card__list li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:2px;background:rgba(56,189,248,.65);}
+
+/* ---------- Этапы ---------- */
+#detailing-root .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+#detailing-root .step{
+  padding:28px;border-radius:16px;
+  background:linear-gradient(180deg,#16171D,#111217);
+  border:1px solid var(--line);
+  transition:border-color .22s;
+}
+#detailing-root .step:hover{border-color:rgba(56,189,248,.38);}
+#detailing-root .step__num{
+  font-family:var(--display);font-weight:800;font-size:48px;line-height:1;
+  letter-spacing:-.03em;
+  background:linear-gradient(160deg,#FFC46B,#F59E0B 55%,rgba(56,189,248,.85));
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  margin-bottom:18px;
+}
+#detailing-root .step__title{font-family:var(--display);font-weight:700;font-size:18px;color:#fff;}
+#detailing-root .step__text{margin-top:12px;font-size:14px;line-height:1.62;color:var(--muted);}
+#detailing-root .guarantee{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  margin-top:24px;padding:22px 26px;border-radius:16px;
+  background:linear-gradient(90deg,rgba(245,158,11,.09),rgba(56,189,248,.05));
+  border:1px solid rgba(245,158,11,.24);
+}
+#detailing-root .guarantee__icon{
+  flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);
+}
+#detailing-root .guarantee__text{flex:1 1 320px;font-size:14.5px;line-height:1.55;color:#D8D8E2;}
+#detailing-root .guarantee__text b{color:#fff;font-family:var(--display);}
+
+/* ---------- Портфолио ---------- */
+#detailing-root .pf{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+#detailing-root .pf__card{
+  border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(180deg,#16171D,#111217);
+  transition:border-color .22s,transform .22s;
+}
+#detailing-root .pf__card:hover{border-color:rgba(245,158,11,.4);transform:translateY(-3px);}
+#detailing-root .pf__thumb{
+  position:relative;height:170px;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(320px 160px at 50% 110%,rgba(245,158,11,.18),transparent 70%),
+    linear-gradient(160deg,#1D1F27,#0C0D12);
+  border-bottom:1px solid var(--line-soft);
+}
+#detailing-root .pf__thumb svg{width:78%;height:auto;color:#2E3340;stroke:none;}
+#detailing-root .pf__body{padding:22px 24px 24px;}
+#detailing-root .pf__name{font-family:var(--display);font-weight:700;font-size:17px;color:#fff;}
+#detailing-root .pf__work{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+#detailing-root .pf__tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+#detailing-root .pf__tag{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#A9DCF6;border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.07);padding:5px 10px;border-radius:999px;}
+
+/* ---------- Форма / контакты ---------- */
+#detailing-root .contact{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,4vw,56px);align-items:start;}
+#detailing-root .contact__list{margin-top:32px;display:flex;flex-direction:column;gap:0;}
+#detailing-root .contact__item{padding:18px 0;border-top:1px solid var(--line-soft);}
+#detailing-root .contact__item:last-child{border-bottom:1px solid var(--line-soft);}
+#detailing-root .contact__item span{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#77778A;font-weight:600;margin-bottom:6px;}
+#detailing-root .contact__item a,
+#detailing-root .contact__item p{font-family:var(--display);font-weight:600;font-size:16px;color:#F1F1F6;line-height:1.45;}
+#detailing-root .contact__item a:hover{color:var(--amber);}
+
+#detailing-root .form__wrap{
+  padding:clamp(22px,2.6vw,34px);border-radius:18px;
+  background:linear-gradient(180deg,#16171D,#101116);
+  border:1px solid var(--line);
+}
+#detailing-root .form{display:flex;flex-direction:column;gap:18px;}
+#detailing-root .form__row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+#detailing-root .field{display:flex;flex-direction:column;gap:8px;}
+#detailing-root .field__label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#85859A;font-weight:600;}
+#detailing-root .field input{
+  width:100%;padding:14px 16px;border-radius:12px;
+  background:#0B0A10;border:1px solid rgba(255,255,255,.12);color:#fff;
+  font-size:15px;transition:border-color .2s,background .2s;
+}
+#detailing-root .field input::placeholder{color:#5F5F6E;}
+#detailing-root .field input:focus{border-color:var(--amber);background:#0D0B12;}
+#detailing-root .form__summary{
+  padding:14px 16px;border-radius:12px;font-size:13.5px;line-height:1.5;color:#CFE8F7;
+  background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.26);
+}
+#detailing-root .check{position:relative;display:block;}
+#detailing-root .check__input{position:absolute;opacity:0;width:0;height:0;}
+#detailing-root .check__label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;}
+#detailing-root .check__box{
+  position:relative;flex:0 0 20px;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.22);background:#0B0A10;transition:background .18s,border-color .18s;
+}
+#detailing-root .check__box::after{
+  content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+  border:solid #17110A;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;transition:opacity .15s;
+}
+#detailing-root .check__input:checked + .check__label .check__box{background:linear-gradient(180deg,var(--amber-2),var(--amber));border-color:var(--amber);}
+#detailing-root .check__input:checked + .check__label .check__box::after{opacity:1;}
+#detailing-root .check__input:focus-visible + .check__label .check__box{outline:2px solid rgba(56,189,248,.8);outline-offset:2px;}
+#detailing-root .check__text{font-size:13px;line-height:1.55;color:#9E9EAD;}
+#detailing-root .form__note{font-size:11.5px;line-height:1.5;color:#6E6E7C;}
+#detailing-root .form__error{
+  padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;
+  color:#ffb4a8;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.34);
+}
+#detailing-root .form__error div + div{margin-top:4px;}
+#detailing-root .form__success{
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  padding:8px 0;
+}
+#detailing-root .form__success-icon{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  font-size:22px;color:#17110A;font-weight:800;
+  background:linear-gradient(180deg,var(--amber-2),var(--amber));
+}
+#detailing-root .form__success h4{font-family:var(--display);font-weight:800;font-size:21px;color:#fff;}
+#detailing-root .form__success p{font-size:14.5px;line-height:1.6;color:var(--muted);}
+
+/* ---------- Подвал ---------- */
+#detailing-root .footer{border-top:1px solid var(--line-soft);background:#09080D;padding-top:clamp(40px,5vw,64px);}
+#detailing-root .footer__in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;padding-bottom:40px;}
+#detailing-root .footer__about{margin-top:18px;max-width:340px;font-size:13.5px;line-height:1.65;color:var(--muted);}
+#detailing-root .footer__col h4{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#85859A;margin-bottom:16px;}
+#detailing-root .footer__col p,
+#detailing-root .footer__col a{display:block;font-size:13.5px;line-height:1.7;color:#B0B0BE;}
+#detailing-root .footer__col a:hover{color:var(--amber);}
+#detailing-root .footer__bottom{border-top:1px solid var(--line-soft);}
+#detailing-root .footer__bottom-in{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:20px 0 24px;font-size:12.5px;color:#73737F;
+}
+#detailing-root .footer__bottom-in a{color:#9A9AA8;}
+#detailing-root .footer__bottom-in a:hover{color:var(--amber);}
+
+/* ---------- Cookie-уведомление ---------- */
+#detailing-root .cookies{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  display:none;background:rgba(14,15,20,.97);
+  border-top:1px solid rgba(245,158,11,.35);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+#detailing-root .cookies.is-open{display:block;}
+#detailing-root .cookies__in{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:16px 0;
+}
+#detailing-root .cookies__text{font-size:13px;line-height:1.55;color:#A9A9B8;max-width:720px;}
+#detailing-root .cookies__text b{color:#EDEDF2;font-weight:600;}
+
+/* ---------- Модальное окно ---------- */
+#detailing-root .modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;}
+#detailing-root .modal__overlay{position:absolute;inset:0;background:rgba(5,5,8,.80);}
+#detailing-root .modal__dialog{
+  position:relative;z-index:1;width:min(680px,100%);max-height:82vh;overflow:auto;
+  padding:30px;border-radius:18px;
+  background:linear-gradient(180deg,#171821,#0F1015);
+  border:1px solid rgba(255,255,255,.12);
+}
+#detailing-root .modal__dialog h3{font-family:var(--display);font-weight:800;font-size:21px;color:#fff;margin-bottom:16px;padding-right:44px;}
+#detailing-root .modal__body p{font-size:14px;line-height:1.65;color:#A9A9B6;margin-bottom:12px;}
+#detailing-root .modal__body p:last-child{margin-bottom:0;}
+#detailing-root .modal__close{
+  position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);background:var(--panel-2);color:#EDEDF2;
+  font-size:20px;line-height:1;display:grid;place-items:center;
+}
+#detailing-root .modal__close:hover{border-color:var(--amber);color:var(--amber);}
+#detailing-root .modal__dialog::-webkit-scrollbar{width:8px;}
+#detailing-root .modal__dialog::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px;}
+
+/* ---------- Адаптив ---------- */
+@media (max-width:1180px){
+  #detailing-root .hdr__tel{display:none;}
+  #detailing-root .cards{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:980px){
+  #detailing-root .nav{
+    display:none;position:absolute;top:78px;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:6px 24px 18px;background:#0E0F14;border-bottom:1px solid var(--line);
+  }
+  #detailing-root .nav.is-open{display:flex;}
+  #detailing-root .nav a{padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:15px;}
+  #detailing-root .nav a::after{display:none;}
+  #detailing-root .burger{display:inline-flex;}
+  #detailing-root .hero__grid{grid-template-columns:1fr;}
+  #detailing-root .hero__visual{order:2;}
+  #detailing-root .calc{grid-template-columns:1fr;}
+  #detailing-root .steps{grid-template-columns:1fr;}
+  #detailing-root .pf{grid-template-columns:1fr;}
+  #detailing-root .contact{grid-template-columns:1fr;}
+  #detailing-root .footer__in{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:720px){
+  #detailing-root .wrap{padding:0 18px;}
+  #detailing-root .hero__stats{grid-template-columns:repeat(2,1fr);gap:22px 18px;}
+  #detailing-root .cards{grid-template-columns:1fr;}
+  #detailing-root .form__row{grid-template-columns:1fr;}
+  #detailing-root .footer__in{grid-template-columns:1fr;gap:28px;}
+  #detailing-root .total__price{font-size:34px;}
+}
+@media (max-width:560px){
+  #detailing-root .hdr__in{height:70px;}
+  #detailing-root .nav{top:70px;}
+  #detailing-root .hdr__actions .btn{display:none;}
+  #detailing-root .logo__text{font-size:17px;}
+  #detailing-root .seg{grid-template-columns:1fr;}
+  #detailing-root .svc{flex-wrap:wrap;padding:14px 15px;}
+  #detailing-root .svc__price{flex-basis:100%;padding-left:34px;}
+  #detailing-root .step__num{font-size:40px;}
+}
+</style>
+</head>
+<body>
+
+<div id="detailing-root">
+
+  <!-- SVG-определения (не отображаются) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="dsCarGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#333849"/>
+        <stop offset="1" stop-color="#12141B"/>
+      </linearGradient>
+      <linearGradient id="dsEdge" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#F59E0B"/>
+        <stop offset="1" stop-color="#38BDF8"/>
+      </linearGradient>
+    </defs>
+    <symbol id="ds-car" viewBox="0 0 360 120">
+      <path d="M18 82 L34 78 C50 56 82 46 120 43 C152 30 200 24 246 30 C286 36 316 52 336 74 L346 80 C352 84 353 92 347 96 L332 98 L26 98 C16 96 12 88 18 82 Z"
+            fill="url(#dsCarGrad)" stroke="url(#dsEdge)" stroke-width="1.4" stroke-opacity=".55"/>
+      <circle cx="96" cy="96" r="19" fill="#0B0A10" stroke="url(#dsEdge)" stroke-width="1.4" stroke-opacity=".55"/>
+      <circle cx="96" cy="96" r="6.5" fill="#1B1E27"/>
+      <circle cx="262" cy="96" r="19" fill="#0B0A10" stroke="url(#dsEdge)" stroke-width="1.4" stroke-opacity=".55"/>
+      <circle cx="262" cy="96" r="6.5" fill="#1B1E27"/>
+    </symbol>
+  </svg>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="hdr">
+    <div class="wrap hdr__in">
+      <a class="logo" href="#top" aria-label="DETAIL.STUDIO — на главную">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 15l2-6.5h6.5L14 15"></path>
+            <path d="M14 15h7"></path>
+            <circle cx="7" cy="17.5" r="1.6"></circle>
+            <circle cx="16" cy="17.5" r="1.6"></circle>
+            <path d="M3 15h4"></path>
+          </svg>
+        </span>
+        <span class="logo__text">DETAIL<span class="logo__dot">.</span>STUDIO</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <div class="hdr__actions">
+        <a class="hdr__tel" href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a class="btn btn--amber btn--sm" href="#contact">Записаться</a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <div class="eyebrow"><span class="dot"></span> Студия детейлинга полного цикла · Москва</div>
+        <h1>Премиальный детейлинг и защита кузова <span class="grad">с гарантией результата</span></h1>
+        <p class="lead">
+          Керамические составы, антигравийная плёнка и детейлинг-химчистка салона. Работаем в закрытых боксах
+          с контролем освещения: результат фиксируем актом приёмки и подтверждаем гарантией до 3 лет.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--amber" href="#calc">Рассчитать стоимость →</a>
+          <a class="btn btn--ghost" href="#services">Основные услуги</a>
+        </div>
+        <ul class="hero__stats">
+          <li class="hero__stat"><b>12 лет</b><span>работаем с премиальными авто</span></li>
+          <li class="hero__stat"><b>4 800+</b><span>автомобилей прошли через бокс</span></li>
+          <li class="hero__stat"><b>до 3 лет</b><span>гарантия на керамику и PPF</span></li>
+          <li class="hero__stat"><b>100%</b><span>закрытый бокс и фотоотчёт</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual">
+        <svg class="hero__art" viewBox="0 0 560 470" role="img" aria-label="Графическая композиция: автомобиль в детейлинг-боксе">
+          <defs>
+            <clipPath id="dsClip"><rect x="0" y="0" width="560" height="470" rx="24"></rect></clipPath>
+            <radialGradient id="dsGlow" cx="50%" cy="46%" r="55%">
+              <stop offset="0%" stop-color="#F59E0B" stop-opacity=".20"/>
+              <stop offset="55%" stop-color="#F59E0B" stop-opacity=".05"/>
+              <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="dsPanel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#16171D"/>
+              <stop offset="100%" stop-color="#0A0B0F"/>
+            </linearGradient>
+          </defs>
+
+          <g clip-path="url(#dsClip)">
+            <rect width="560" height="470" fill="url(#dsPanel)"/>
+
+            <path d="M40 0V470 M120 0V470 M200 0V470 M280 0V470 M360 0V470 M440 0V470 M520 0V470
+                     M0 60H560 M0 140H560 M0 220H560 M0 300H560 M0 380H560 M0 460H560"
+                  stroke="rgba(255,255,255,.05)" stroke-width="1" fill="none"/>
+
+            <circle cx="300" cy="205" r="196" fill="url(#dsGlow)"/>
+            <g fill="none" stroke="rgba(255,255,255,.07)">
+              <circle cx="300" cy="205" r="152"/>
+              <circle cx="300" cy="205" r="108"/>
+            </g>
+            <circle cx="300" cy="205" r="152" fill="none" stroke="rgba(245,158,11,.35)" stroke-width="1.2" stroke-dasharray="10 14"/>
+
+            <path d="M118 332 Q300 128 482 332" fill="none" stroke="url(#dsEdge)" stroke-width="2" stroke-opacity=".5"/>
+            <ellipse cx="280" cy="386" rx="180" ry="14" fill="#F59E0B" fill-opacity=".10"/>
+
+            <use href="#ds-car" x="70" y="252" width="420" height="140"></use>
+
+            <g>
+              <rect x="30" y="32" width="196" height="34" rx="17" fill="rgba(11,10,16,.72)" stroke="rgba(245,158,11,.35)"/>
+              <circle cx="50" cy="49" r="3.5" fill="#F59E0B"/>
+              <text x="64" y="54" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F0D9B3">CERAMIC 9H · 2 СЛОЯ</text>
+            </g>
+
+            <g>
+              <rect x="348" y="408" width="184" height="34" rx="17" fill="rgba(11,10,16,.72)" stroke="rgba(56,189,248,.35)"/>
+              <circle cx="368" cy="425" r="3.5" fill="#38BDF8"/>
+              <text x="382" y="430" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#CBE9FA">PPF · 200 МКМ</text>
+            </g>
+          </g>
+
+          <rect x="0.5" y="0.5" width="559" height="469" rx="23.5" fill="none" stroke="rgba(255,255,255,.09)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КАЛЬКУЛЯТОР ================= -->
+  <section class="section" id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Калькулятор</span>
+        <h2>Онлайн-расчёт стоимости</h2>
+        <p>Выберите класс автомобиля и отметьте нужные услуги — сумма и время работ пересчитаются автоматически.
+          При заказе двух услуг действует скидка 5%, трёх и более — 10%.</p>
+      </div>
+
+      <div class="calc">
+        <div class="calc__panel">
+          <div class="calc__label">Класс автомобиля</div>
+          <div class="seg" role="radiogroup" aria-label="Класс автомобиля">
+            <label class="seg__item">
+              <input type="radio" name="carclass" value="sedan" checked>
+              <span>Седан</span>
+            </label>
+            <label class="seg__item">
+              <input type="radio" name="carclass" value="crossover">
+              <span>Кроссовер</span>
+            </label>
+            <label class="seg__item">
+              <input type="radio" name="carclass" value="suv">
+              <span>Внедорожник</span>
+            </label>
+          </div>
+
+          <div class="calc__label">Услуги</div>
+
+          <label class="svc">
+            <input type="checkbox" class="svc__input" value="polish">
+            <span class="svc__box" aria-hidden="true"></span>
+            <span class="svc__body">
+              <span class="svc__name">Полировка кузова</span>
+              <span class="svc__meta">Абразив в 3 этапа, контроль в световом боксе · ≈ 6 ч</span>
+            </span>
+            <span class="svc__price" data-price="polish">от 12 000 ₽</span>
+          </label>
+
+          <label class="svc">
+            <input type="checkbox" class="svc__input" value="ceramic">
+            <span class="svc__box" aria-hidden="true"></span>
+            <span class="svc__body">
+              <span class="svc__name">Керамика в 2 слоя</span>
+              <span class="svc__meta">Кварцевое покрытие 9H, гарантия до 3 лет · ≈ 10 ч</span>
+            </span>
+            <span class="svc__price" data-price="ceramic">от 25 000 ₽</span>
+          </label>
+
+          <label class="svc">
+            <input type="checkbox" class="svc__input" value="ppf">
+            <span class="svc__box" aria-hidden="true"></span>
+            <span class="svc__body">
+              <span class="svc__name">Оклейка зон риска плёнкой</span>
+              <span class="svc__meta">Антигравийный полиуретан 200 мкм, CAD-лекала · ≈ 8 ч</span>
+            </span>
+            <span class="svc__price" data-price="ppf">от 18 000 ₽</span>
+          </label>
+
+          <label class="svc">
+            <input type="checkbox" class="svc__input" value="interior">
+            <span class="svc__box" aria-hidden="true"></span>
+            <span class="svc__body">
+              <span class="svc__name">Глубокая химчистка салона</span>
+              <span class="svc__meta">Разбор, экстрактор, деликатные составы для кожи · ≈ 7 ч</span>
+            </span>
+            <span class="svc__price" data-price="interior">от 15 000 ₽</span>
+          </label>
+        </div>
+
+        <aside class="calc__total">
+          <div class="total__head">Предварительная стоимость</div>
+          <div class="total__price js-total">0 ₽</div>
+
+          <div class="total__row">
+            <span>Время работ</span>
+            <b class="js-hours">—</b>
+          </div>
+          <div class="total__row">
+            <span>Скидка</span>
+            <b class="js-discount">—</b>
+          </div>
+
+          <p class="total__note js-note">Отметьте нужные услуги — стоимость и время пересчитаются автоматически.</p>
+
+          <button class="btn btn--amber btn--full js-calc-book" type="button">Записаться по расчету</button>
+
+          <p class="total__fineprint">Расчёт предварительный. Точная смета — после осмотра автомобиля и согласования объёма работ.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= УСЛУГИ ================= -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Услуги</span>
+        <h2>Основные услуги</h2>
+        <p>Четыре направления, которые закрывают задачу защиты и восстановления автомобиля. Цены указаны для седана —
+          итоговая стоимость зависит от класса авто и состояния покрытия.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <h3 class="card__title">Полировка кузова</h3>
+          <div class="card__price">от 12 000 ₽</div>
+          <p class="card__text">Убираем голограммы, риски и следы щёток автомоек. Абразивная полировка в три этапа
+            с контролем результата под лампой.</p>
+          <ul class="card__list">
+            <li>Три этапа абразива</li>
+            <li>Световой контроль на каждом проходе</li>
+            <li>6–8 часов работ</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">Керамика в 2 слоя</h3>
+          <div class="card__price">от 25 000 ₽</div>
+          <p class="card__text">Двухслойное кварцевое покрытие 9H: глубина цвета, гидрофобный эффект и защита лака
+            от химии и реагентов.</p>
+          <ul class="card__list">
+            <li>Состав 9H, нанесение в 2 слоя</li>
+            <li>Гарантия на покрытие до 3 лет</li>
+            <li>10–14 часов работ</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">Оклейка зон риска плёнкой</h3>
+          <div class="card__price">от 18 000 ₽</div>
+          <p class="card__text">Антигравийная полиуретановая плёнка 200 мкм на капот, фары, зеркала, зоны погрузки
+            и пороги.</p>
+          <ul class="card__list">
+            <li>Плёнка PPF 200 мкм</li>
+            <li>Кроёж по CAD-лекалам кузова</li>
+            <li>8–11 часов работ</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">Глубокая химчистка салона</h3>
+          <div class="card__price">от 15 000 ₽</div>
+          <p class="card__text">Разбор салона, экстрактор, деликатные составы для кожи и алькантары. Убираем запахи,
+            разводы и пятна.</p>
+          <ul class="card__list">
+            <li>Разбор и полная сушка</li>
+            <li>Уход за кожей и алькантарой</li>
+            <li>7–10 часов работ</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЭТАПЫ И ГАРАНТИЯ ================= -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Процесс</span>
+        <h2>Этапы работы и гарантия</h2>
+        <p>Каждый автомобиль проходит одинаковый регламент — от приёмки до выдачи с гарантийным талоном.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">01</div>
+          <h3 class="step__title">Приёмка и дефектовка</h3>
+          <p class="step__text">Осматриваем кузов и салон вместе с вами, фиксируем сколы, риски и загрязнения в акте
+            приёмки, согласуем смету и сроки работ.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">02</div>
+          <h3 class="step__title">Работы в боксе</h3>
+          <p class="step__text">Закрытый бокс, профессиональная химия и инструмент. Готовим поверхность, разбираем
+            салон, наносим составы строго по регламенту производителя.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">03</div>
+          <h3 class="step__title">Контроль и выдача</h3>
+          <p class="step__text">Проверяем результат под контролем освещения, выдаём акт выполненных работ, фотоотчёт
+            и гарантийный талон.</p>
+        </div>
+      </div>
+
+      <div class="guarantee">
+        <span class="guarantee__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F59E0B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z"></path>
+            <path d="M9 12l2.2 2.2L15.5 10"></path>
+          </svg>
+        </span>
+        <p class="guarantee__text"><b>Гарантия от 1 года до 3 лет.</b> Срок зависит от услуги: керамика и антигравийная
+          плёнка — до 3 лет, полировка и химчистка — 12 месяцев. Условия фиксируем в договоре и гарантийном талоне,
+          обслуживание в первый год — бесплатно.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПОРТФОЛИО ================= -->
+  <section class="section" id="portfolio">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Портфолио</span>
+        <h2>Последние проекты студии</h2>
+        <p>Небольшая выборка автомобилей, которые прошли полный цикл работ в нашем боксе.</p>
+      </div>
+
+      <div class="pf">
+        <article class="pf__card">
+          <div class="pf__thumb"><svg viewBox="0 0 360 120" aria-hidden="true"><use href="#ds-car"></use></svg></div>
+          <div class="pf__body">
+            <h3 class="pf__name">Porsche 911 Carrera</h3>
+            <p class="pf__work">Полировка в 3 этапа и керамика в 2 слоя</p>
+            <div class="pf__tags"><span class="pf__tag">Кузов</span><span class="pf__tag">Керамика</span></div>
+          </div>
+        </article>
+
+        <article class="pf__card">
+          <div class="pf__thumb"><svg viewBox="0 0 360 120" aria-hidden="true"><use href="#ds-car"></use></svg></div>
+          <div class="pf__body">
+            <h3 class="pf__name">BMW X5 M</h3>
+            <p class="pf__work">Оклейка зон риска плёнкой PPF 200 мкм</p>
+            <div class="pf__tags"><span class="pf__tag">Плёнка</span><span class="pf__tag">PPF</span></div>
+          </div>
+        </article>
+
+        <article class="pf__card">
+          <div class="pf__thumb"><svg viewBox="0 0 360 120" aria-hidden="true"><use href="#ds-car"></use></svg></div>
+          <div class="pf__body">
+            <h3 class="pf__name">Mercedes-Benz GLE</h3>
+            <p class="pf__work">Глубокая химчистка салона и полировка кузова</p>
+            <div class="pf__tags"><span class="pf__tag">Салон</span><span class="pf__tag">Полировка</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КОНТАКТЫ И ФОРМА ================= -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <div class="sec-head" style="margin-bottom:0">
+            <span class="tag">Запись</span>
+            <h2>Запишитесь в студию</h2>
+            <p>Оставьте контакты — мастер перезвонит в течение 15 минут в рабочее время, уточнит задачу и подберёт
+              удобное время в боксе.</p>
+          </div>
+
+          <div class="contact__list">
+            <div class="contact__item">
+              <span>Телефон</span>
+              <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+            </div>
+            <div class="contact__item">
+              <span>Студия</span>
+              <p>г. Москва, ул. Автозаводская, д. 18, стр. 3, бокс 4</p>
+            </div>
+            <div class="contact__item">
+              <span>Режим работы</span>
+              <p>Пн–Вс: 09:00–21:00</p>
+            </div>
+            <div class="contact__item">
+              <span>Почта</span>
+              <a href="mailto:hello@detailstudio.ru">hello@detailstudio.ru</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="form__wrap">
+          <form class="form" id="bookForm" novalidate>
+            <div class="form__row">
+              <label class="field" for="fName">
+                <span class="field__label">Имя</span>
+                <input type="text" id="fName" name="name" placeholder="Как к вам обращаться" autocomplete="name">
+              </label>
+              <label class="field" for="fPhone">
+                <span class="field__label">Телефон</span>
+                <input type="tel" id="fPhone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel">
+              </label>
+            </div>
+
+            <div class="form__summary" id="formSummary" hidden></div>
+
+            <div class="check">
+              <input type="checkbox" class="check__input" id="fAgree">
+              <label class="check__label" for="fAgree">
+                <span class="check__box" aria-hidden="true"></span>
+                <span class="check__text">
+                  Я даю согласие на обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ
+                  и принимаю <a href="#" class="link js-policy">Политику конфиденциальности</a>.
+                </span>
+              </label>
+            </div>
+
+            <button class="btn btn--amber btn--full" type="submit">Записаться</button>
+
+            <p class="form__note">Мы не передаём контакты третьим лицам и звоним только по вашей заявке.</p>
+
+            <div class="form__error" id="formError" hidden></div>
+          </form>
+
+          <div class="form__success" id="formSuccess" hidden>
+            <div class="form__success-icon" aria-hidden="true">✓</div>
+            <h4>Заявка принята</h4>
+            <p>Спасибо, <span id="successName"></span>! Мастер перезвонит в течение 15 минут в рабочее время
+              (09:00–21:00), уточнит детали и подтвердит запись.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПОДВАЛ ================= -->
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div>
+        <a class="logo" href="#top">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 15l2-6.5h6.5L14 15"></path>
+              <path d="M14 15h7"></path>
+              <circle cx="7" cy="17.5" r="1.6"></circle>
+              <circle cx="16" cy="17.5" r="1.6"></circle>
+              <path d="M3 15h4"></path>
+            </svg>
+          </span>
+          <span class="logo__text">DETAIL<span class="logo__dot">.</span>STUDIO</span>
+        </a>
+        <p class="footer__about">
+          Студия премиального детейлинга в Москве: защита кузова, керамические покрытия, антигравийная плёнка
+          и детейлинг-химчистка салона. Закрытый бокс, гарантия по договору.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Реквизиты</h4>
+        <p>ООО «ДЕТЕЙЛ СТУДИО»</p>
+        <p>ИНН 7743123456</p>
+        <p>КПП 774301001</p>
+        <p>ОГРН 1187746001234</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Студия и контакты</h4>
+        <p>115280, г. Москва,<br>ул. Автозаводская, д. 18, стр. 3, бокс 4</p>
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:hello@detailstudio.ru">hello@detailstudio.ru</a>
+        <p>Пн–Вс: 09:00–21:00</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="wrap footer__bottom-in">
+        <span>© 2026 DETAIL.STUDIO. Все права защищены.</span>
+        <span>
+          <a href="#" class="js-policy">Политика конфиденциальности</a> ·
+          Сайт использует файлы cookie
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= COOKIE-УВЕДОМЛЕНИЕ ================= -->
+  <div class="cookies" id="cookieBar" role="region" aria-label="Уведомление о cookies">
+    <div class="wrap cookies__in">
+      <p class="cookies__text">
+        <b>Мы используем файлы cookie.</b> Они нужны для корректной работы сайта и аналитики посещений.
+        Продолжая пользоваться сайтом, вы соглашаетесь с их использованием.
+      </p>
+      <button class="btn btn--amber btn--sm" type="button" id="cookieAccept">Принять</button>
+    </div>
+  </div>
+
+  <!-- ================= МОДАЛЬНОЕ ОКНО: ПОЛИТИКА ================= -->
+  <div class="modal" id="policyModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="policyTitle" tabindex="-1">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+      <h3 id="policyTitle">Политика конфиденциальности</h3>
+      <div class="modal__body">
+        <p>Оператор персональных данных — ООО «ДЕТЕЙЛ СТУДИО» (ИНН 7743123456), г. Москва, ул. Автозаводская, д. 18,
+          стр. 3, бокс 4. Обработка персональных данных осуществляется в соответствии с Федеральным законом
+          от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+        <p>Цель обработки — обработка заявки на услуги детейлинга, обратный звонок и согласование записи в студию.
+          Состав данных: имя и номер телефона, которые вы указываете в форме на сайте.</p>
+        <p>Согласие даётся добровольно и действует до момента его отзыва. Отозвать согласие можно, направив письмо
+          на адрес hello@detailstudio.ru — данные будут удалены в течение 10 рабочих дней.</p>
+        <p>Персональные данные не передаются третьим лицам и хранятся на серверах, расположенных на территории
+          Российской Федерации. Срок хранения — не более 3 лет с момента последнего обращения.</p>
+        <p>Сайт использует файлы cookie для корректной работы и аналитики посещений. Вы можете отключить cookie
+          в настройках браузера — часть функций сайта при этом может работать некорректно.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /#detailing-root -->
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.getElementById('detailing-root');
+  if (!root) return;
+
+  /* ==================== КАЛЬКУЛЯТОР ==================== */
+  var CAR_CLASSES = {
+    sedan:     { label: 'Седан',       k: 1 },
+    crossover: { label: 'Кроссовер',   k: 1.25 },
+    suv:       { label: 'Внедорожник', k: 1.5 }
+  };
+
+  var SERVICES = {
+    polish:   { name: 'Полировка кузова',          price: 12000, hours: 6 },
+    ceramic:  { name: 'Керамика в 2 слоя',         price: 25000, hours: 10 },
+    ppf:      { name: 'Оклейка зон риска плёнкой', price: 18000, hours: 8 },
+    interior: { name: 'Глубокая химчистка салона', price: 15000, hours: 7 }
+  };
+
+  var nf = new Intl.NumberFormat('ru-RU');
+  function money(n) { return nf.format(Math.round(n)) + ' ₽'; }
+  function round500(n) { return Math.round(n / 500) * 500; }
+
+  var radios = root.querySelectorAll('input[name="carclass"]');
+  var checks = root.querySelectorAll('.svc__input');
+  var elTotal = root.querySelector('.js-total');
+  var elHours = root.querySelector('.js-hours');
+  var elDiscount = root.querySelector('.js-discount');
+  var elNote = root.querySelector('.js-note');
+  var elBook = root.querySelector('.js-calc-book');
+  var priceTags = root.querySelectorAll('[data-price]');
+
+  function currentClass() {
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) return radios[i].value;
+    }
+    return 'sedan';
+  }
+
+  function updatePriceTags() {
+    var k = CAR_CLASSES[currentClass()].k;
+    priceTags.forEach(function (tag) {
+      var s = SERVICES[tag.getAttribute('data-price')];
+      if (s) tag.textContent = 'от ' + money(round500(s.price * k));
+    });
+  }
+
+  function recalc() {
+    var cls = currentClass();
+    var k = CAR_CLASSES[cls].k;
+    var base = 0, hours = 0, count = 0;
+
+    checks.forEach(function (c) {
+      if (!c.checked) return;
+      var s = SERVICES[c.value];
+      if (!s) return;
+      base += round500(s.price * k);
+      hours += Math.ceil(s.hours * k);
+      count++;
+    });
+
+    var disc = count >= 3 ? 10 : (count === 2 ? 5 : 0);
+    var discSum = Math.round(base * disc / 100 / 100) * 100;
+    var total = base - discSum;
+
+    if (elTotal) elTotal.textContent = money(total);
+    if (elHours) elHours.textContent = count ? hours + ' ч' : '—';
+    if (elDiscount) elDiscount.textContent = disc ? '−' + disc + '% (' + money(discSum) + ')' : '—';
+
+    if (elNote) {
+      if (!count) {
+        elNote.textContent = 'Отметьте нужные услуги — стоимость и время пересчитаются автоматически.';
+      } else if (disc) {
+        elNote.textContent = 'Скидка ' + disc + '% применена автоматически за ' + count + ' услуги.';
+      } else {
+        elNote.textContent = 'Отметьте ещё одну услугу — скидка 5% на весь заказ.';
+      }
+    }
+  }
+
+  radios.forEach(function (r) {
+    r.addEventListener('change', function () {
+      updatePriceTags();
+      recalc();
+    });
+  });
+  checks.forEach(function (c) {
+    c.addEventListener('change', recalc);
+  });
+
+  updatePriceTags();
+  recalc();
+
+  /* ==================== КНОПКА «ЗАПИСАТЬСЯ ПО РАСЧЁТУ» ==================== */
+  if (elBook) {
+    elBook.addEventListener('click', function () {
+      var cls = currentClass();
+      var names = [];
+      checks.forEach(function (c) {
+        if (c.checked && SERVICES[c.value]) names.push(SERVICES[c.value].name);
+      });
+
+      var summary = names.length
+        ? 'Расчёт: ' + CAR_CLASSES[cls].label + ' · ' + names.join(', ') + ' — ' +
+          (elTotal ? elTotal.textContent : '') + ', время работ ' + (elHours ? elHours.textContent : '') + '.'
+        : 'Расчёт ещё не выбран — подберём услуги вместе с мастером.';
+
+      var box = document.getElementById('formSummary');
+      if (box) {
+        box.textContent = summary;
+        box.hidden = false;
+      }
+
+      var target = document.getElementById('contact');
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setTimeout(function () {
+        var f = document.getElementById('fName');
+        if (f) f.focus({ preventScroll: true });
+      }, 550);
+    });
+  }
+
+  /* ==================== ФОРМА ЗАПИСИ ==================== */
+  var form = document.getElementById('bookForm');
+  if (form) {
+    var nameEl = document.getElementById('fName');
+    var phoneEl = document.getElementById('fPhone');
+    var agreeEl = document.getElementById('fAgree');
+    var errEl = document.getElementById('formError');
+    var okEl = document.getElementById('formSuccess');
+    var okName = document.getElementById('successName');
+
+    phoneEl.addEventListener('input', function () {
+      var v = phoneEl.value.replace(/\D/g, '');
+      if (!v) { phoneEl.value = ''; return; }
+      if (v.charAt(0) === '8') v = '7' + v.slice(1);
+      if (v.charAt(0) !== '7') v = '7' + v;
+      v = v.slice(0, 11);
+      var out = '+7';
+      if (v.length > 1) out += ' (' + v.slice(1, 4);
+      if (v.length >= 4) out += ') ' + v.slice(4, 7);
+      if (v.length >= 7) out += '-' + v.slice(7, 9);
+      if (v.length >= 9) out += '-' + v.slice(9, 11);
+      phoneEl.value = out;
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var errors = [];
+      var digits = phoneEl.value.replace(/\D/g, '');
+      var nameOk = nameEl.value.trim().length >= 2;
+      var phoneOk = digits.length === 11 && digits.charAt(0) === '7';
+
+      if (!nameOk) errors.push('Укажите имя — минимум 2 символа.');
+      if (!phoneOk) errors.push('Укажите телефон в формате +7 (___) ___-__-__.');
+      if (!agreeEl.checked) errors.push('Необходимо согласие на обработку персональных данных.');
+
+      if (errors.length) {
+        errEl.innerHTML = errors.map(function (t) { return '<div>' + t + '</div>'; }).join('');
+        errEl.hidden = false;
+        if (!nameOk) { nameEl.focus(); }
+        else if (!phoneOk) { phoneEl.focus(); }
+        else if (agreeEl.focus) { agreeEl.focus(); }
+        return;
+      }
+
+      errEl.hidden = true;
+      if (okName) okName.textContent = nameEl.value.trim();
+      form.hidden = true;
+      okEl.hidden = false;
+    });
+  }
+
+  /* ==================== ССЫЛКИ НА ПОЛИТИКУ (МОДАЛКА) ==================== */
+  var modal = document.getElementById('policyModal');
+  var policyLinks = root.querySelectorAll('.js-policy');
+  var prevOverflow = '';
+
+  function openPolicy(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (!modal) return;
+    modal.hidden = false;
+    prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    var dlg = modal.querySelector('.modal__dialog');
+    if (dlg) dlg.focus();
+  }
+
+  function closePolicy() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.style.overflow = prevOverflow;
+  }
+
+  policyLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openPolicy(e);
+    });
+  });
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.hasAttribute('data-close')) closePolicy();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.keyCode === 27) closePolicy();
+    });
+  }
+
+  /* ==================== МОБИЛЬНОЕ МЕНЮ ==================== */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    });
+
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ==================== ПЛАВНАЯ ПРОКРУТКА ПО ЯКОРЯМ ==================== */
+  root.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      var target = root.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ==================== COOKIE-УВЕДОМЛЕНИЕ ==================== */
+  var cookieBar = document.getElementById('cookieBar');
+  var cookieAccept = document.getElementById('cookieAccept');
+
+  function cookieAccepted() {
+    try { return localStorage.getItem('ds_cookies_ok') === '1'; } catch (err) { return false; }
+  }
+
+  if (cookieBar && !cookieAccepted()) {
+    setTimeout(function () { cookieBar.classList.add('is-open'); }, 900);
+  }
+
+  if (cookieAccept && cookieBar) {
+    cookieAccept.addEventListener('click', function () {
+      cookieBar.classList.remove('is-open');
+      try { localStorage.setItem('ds_cookies_ok', '1'); } catch (err) {}
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
